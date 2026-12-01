@@ -1,0 +1,122 @@
+/* Resets and element defaults. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-text);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+/* Links that leave the site get an arrow (Niklas, 2026-11-19). Internal
+   links are relative, so the scheme tells them apart. The arrow is an empty
+   inline box with padding, painted with gradients: it cannot wrap away from
+   the last word, is not underlined and takes the link's colour. The font
+   subsets have no north-east arrow. Its own font keeps the position the
+   same whatever font the link is set in. */
+a[href^="http"]::after {
+  --w: 0.1em;
+  --y: 0.34em;
+  content: "";
+  padding-left: 0.85em;
+  font-family: var(--font);
+  background:
+    linear-gradient(currentColor, currentColor) right 0 bottom calc(var(--y) + 0.55em - var(--w)) / 0.42em var(--w) no-repeat,
+    linear-gradient(currentColor, currentColor) right 0 bottom calc(var(--y) + 0.13em) / var(--w) 0.42em no-repeat,
+    linear-gradient(to top left, transparent calc(50% - var(--w) / 2), currentColor calc(50% - var(--w) / 2), currentColor calc(50% + var(--w) / 2), transparent calc(50% + var(--w) / 2)) right 0 bottom var(--y) / 0.55em 0.55em no-repeat;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+img,
+picture {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+}
+
+/* Visible only when focused, for keyboard users. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  left: var(--space);
+  top: var(--space);
+  padding: 0.5rem 1rem;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

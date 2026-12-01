@@ -1,0 +1,46 @@
+skip_to_content: Zum Inhalt springen
+main_nav: Hauptnavigation
+language_switch: Sprache wechseln
+read_in: Auf Deutsch lesen
+profiles: Profile
+legal_nav: Rechtliches
+no_js_badge: Diese Seite läuft ohne JavaScript. Deine auch?
+last_updated: "Zuletzt aktualisiert:"
+date_format: "02.01.2006"
+projects_title: Projekte
+new_badge: Neu!
+links: Links
+screenshots: Screenshots
+more_projects: Weitere Projekte
+# One entry per project kind: "one" names a single project, "other" heads the group.
+kind_app:
+  one: App
+  other: Apps
+kind_book:
+  one: Buch
+  other: Bücher
+kind_website:
+  one: Website
+  other: Websites
+status_in-arbeit: In Arbeit
+status_erschienen: Erschienen
+status_eingestellt: Eingestellt
+reading_time:
+  one: "{{ .Count }} Minute Lesezeit"
+  other: "{{ .Count }} Minuten Lesezeit"
+tags: Tags
+no_posts: Nüt g'funden.
+hero_projects: Projekte ↓
+hero_blog: Blog ↓
+all_projects: Alle Projekte
+blog_title: Blog
+to_blog: Zum Blog
+feed_subscribe: Feed abonnieren
+feed_rss: RSS-Feed
+feed_atom: Atom-Feed
+not_found_title: "404: Seite nicht gefunden"
+not_found_text: Diese Seite gibt es nicht (mehr).
+back_home: Zur Startseite
+counter_alt: "Besucherzähler: {{ .n }}"
+terminal_footer: Kein JavaScript, keine Cookies, nur Text.
+terminal_other: "English: curl tshia.ng/en/ · Im Browser: https://tshia.ng/"
