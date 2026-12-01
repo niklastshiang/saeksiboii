@@ -61,7 +61,7 @@ anyone can use. It was built there and still runs there; the history before the 
 ### A small blog
 
 - **Tags, reading time, a teaser** from the start of the text or your own description, and a
-  thumbnail if you want one.
+  thumbnail if you want one. Every tag has its own page, and `/tags/` lists them all.
 - **RSS, and Atom too** if you like. Opened in a browser, the feeds do not show raw XML:
   they explain what a feed is and how to subscribe, styled with CSS, no XSLT.
 
@@ -137,9 +137,11 @@ baseURL = "https://example.org/"
 title = "Mister Säksiboii"  # shown big on the start page, one word per line
 theme = "saeksiboii"
 
-# Tags have one page each; there is no overview of all tags.
-disableKinds = ["taxonomy"]
 enableRobotsTXT = true
+
+# Optional: every tag has its own page, and /tags/ lists them all.
+# To leave that overview out:
+# disableKinds = ["taxonomy"]
 
 [outputs]
   home = ["html", "rss"]    # add "terminal" for the curl version

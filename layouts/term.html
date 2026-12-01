@@ -1,4 +1,10 @@
 {{ define "main" }}
   <h1>#{{ .Data.Term }}</h1>
+  {{- /* A link to the overview of all tags, when the site has one. With
+         disableKinds = ["taxonomy"] the page still exists, but without an
+         address. */}}
+  {{- with site.GetPage "/tags" }}{{ with .RelPermalink }}
+  <p class="more"><a href="{{ . }}">{{ T "all_tags" }}</a></p>
+  {{- end }}{{ end }}
   {{ partial "post-list.html" (dict "pages" .Pages.ByDate.Reverse "page" .) }}
 {{ end }}

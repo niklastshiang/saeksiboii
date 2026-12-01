@@ -5,6 +5,7 @@ Usage: python3 -I scripts/lib/check_variants.py <one-language dir> <extras-off d
 one-language: a site with one language has no language switch and no
 hreflang. extras-off: with every extra switched off, nothing of them is left
 (no element, no CSS rule, no attribute), and params.colors reaches the CSS.
+It also leaves out the overview of all tags: no /tags/ page, no link to it.
 Exits 1 and lists every finding.
 """
 
@@ -37,6 +38,9 @@ none_of(off, r"disable-javascript\.org", "nojs_badge switched off, but found")
 none_of(off, r'class="?counter|counter\.[0-9a-f]*\.?svg', "no counter set, but found")
 none_of(off, r"data-print-note|print-note", "print_note switched off, but found")
 none_of(off, r"href\^=http", "external_arrow switched off, but its CSS rule is there")
+none_of(off, r'href="?[^" >]*/tags/"?>|All tags|Alle Tags', "no overview of all tags, but a link to it")
+for overview in Path(off).rglob("tags/index.html"):
+    findings.append(f"no overview of all tags, but {overview.relative_to(off)} exists")
 css = "".join(t for p, t in text_files(off, (".css",)) if p.name.startswith("site."))
 if "--orange:#2f6fdf" not in css:
     findings.append("params.colors.accent did not reach the CSS")

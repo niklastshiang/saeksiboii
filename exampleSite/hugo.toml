@@ -9,8 +9,8 @@ themesDir = "../.."
 
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = false
-# Tags have one page each, there is no overview of all tags.
-disableKinds = ["taxonomy"]
+# Tags have one page each and an overview at /tags/. To leave the overview
+# out, add: disableKinds = ["taxonomy"]
 enableRobotsTXT = true
 
 [languages]

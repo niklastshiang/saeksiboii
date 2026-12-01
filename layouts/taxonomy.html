@@ -1,0 +1,17 @@
+{{- /* The overview of all tags at /tags/, A to Z. A site that does not want
+       it sets disableKinds = ["taxonomy"]. */ -}}
+{{ define "main" }}
+  <h1>{{ T "tags" }}</h1>
+  {{- with .Data.Terms.Alphabetical }}
+  <ul class="post-tags">
+    {{- range . }}
+    <li><a href="{{ .Page.RelPermalink }}">#{{ .Page.Data.Term }}</a></li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <div class="empty-state">
+    <p>{{ T "no_posts" }}</p>
+    {{ partial "kaomoji.html" . }}
+  </div>
+  {{- end }}
+{{ end }}

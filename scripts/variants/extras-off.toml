@@ -1,4 +1,7 @@
-# Variant of the demo with every extra switched off and its own colours.
+# Variant of the demo with every extra switched off and its own colours,
+# and without the overview of all tags.
+disableKinds = ["taxonomy"]
+
 [params]
   counter = 0
   [params.extras]
