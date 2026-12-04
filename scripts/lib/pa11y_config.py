@@ -5,7 +5,7 @@ Usage: python3 -I scripts/lib/pa11y_config.py <base config> <light|dark> <page>.
 pa11y-ci drops URLs given as arguments (it runs them through globby), so
 they go into a generated copy of .pa11yci.json. Pages are paths relative to
 public/, served on localhost:8080 inside the container; the demo lives in
-public/saeksiboii/, like on GitHub Pages.
+public/saeksiboii/, below a subpath (scripts/check).
 """
 
 import json

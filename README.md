@@ -18,7 +18,7 @@
 <p align="center"><sub>Badges: <a href="scripts/badges">scripts/badges</a>, rendered with <a href="https://shieldcn.dev">shieldcn</a>.</sub></p>
 
 <p align="center">
-  <a href="https://niklastshiang.github.io/saeksiboii/"><strong>Demo</strong></a> ·
+  <a href="https://saeksiboii.tshia.ng/"><strong>Demo</strong></a> ·
   <a href="#-what-it-can-do">What it can do</a> ·
   <a href="#-install">Install</a> ·
   <a href="#-configure">Configure</a> ·
@@ -322,7 +322,7 @@ Nothing needs to be installed except `bash`, `git`, `python3` and, for the full 
 ```console
 git clone https://github.com/niklastshiang/saeksiboii.git
 cd saeksiboii/
-scripts/hugo server --source exampleSite   # demo at http://localhost:1313/saeksiboii/
+scripts/hugo server --source exampleSite   # demo at http://localhost:1313/
 scripts/check                              # everything below, from scratch
 ```
 
@@ -352,7 +352,7 @@ requirement.
 - **`scripts/badges`** renders the badges above into `docs/badges/`.
 
 The workflow [`.github/workflows/theme.yml`](.github/workflows/theme.yml) runs `scripts/check`
-on every push and pull request; on `main` it then publishes the demo to GitHub Pages.
+on every push and pull request; on `main` it then uploads the demo to its web server.
 Dependabot keeps the actions and pa11y current. Changes are listed in
 [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -389,7 +389,7 @@ Not covered, each under its own terms:
 ---
 
 <p align="center">
-  <a href="https://niklastshiang.github.io/saeksiboii/">Demo</a> ·
+  <a href="https://saeksiboii.tshia.ng/">Demo</a> ·
   <a href="https://tshia.ng">tshia.ng</a> ·
   <a href="CHANGELOG.md">Changelog</a>
 </p>

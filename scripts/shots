@@ -16,7 +16,8 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/site" "$tmp/out" images
 
-scripts/hugo build --source exampleSite --destination "$tmp/site/saeksiboii" --gc --minify --quiet
+scripts/hugo build --source exampleSite --destination "$tmp/site/saeksiboii" \
+  --baseURL "http://localhost:8080/saeksiboii/" --gc --minify --quiet
 podman run --rm --network none --user root -e PUPPETEER_CACHE_DIR=/home/pptruser/.cache/puppeteer \
   -v "$tmp/site:/site:ro,z" -v "$root/tools/pa11y:/work:ro,Z" \
   -v "$root/scripts/lib:/checks:ro,Z" -v "$tmp/out:/out:z" "$IMAGE" \

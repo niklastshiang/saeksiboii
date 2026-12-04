@@ -2,7 +2,7 @@
 #   hugo server --themesDir ../..
 # The texts are made up; the start photo is "Elegant man near a red wall"
 # by Ayo Ogunseinde, CC0 (see the colophon page).
-baseURL = "https://niklastshiang.github.io/saeksiboii/"
+baseURL = "https://saeksiboii.tshia.ng/"
 title = "Mister Säksiboii"
 theme = "saeksiboii"
 themesDir = "../.."

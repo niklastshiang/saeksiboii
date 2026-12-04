@@ -7,8 +7,9 @@
 # own colours) are built and checked as well. Exits non-zero on the first
 # failing check. Run before every commit; CI runs the same script.
 #
-# The demo is built into public/saeksiboii/, the path it has on GitHub
-# Pages, so links below a subpath are checked too. Steps 4-8 run in
+# The demo is built for a made-up address below a subpath
+# (https://example.org/saeksiboii/) into public/saeksiboii/, so links below
+# a subpath are checked too; the real demo is at the root of its domain. Steps 4-8 run in
 # containers pinned by digest; they need podman.
 
 set -euo pipefail
@@ -19,7 +20,7 @@ cd "$root"
 HTMLTEST_IMAGE="docker.io/wjdp/htmltest@sha256:2215e132582bb1b918981f9920696a5ec2fbffe9a99af6be424f1b90f4bbf0ef" # v0.17.0
 VNU_IMAGE="ghcr.io/validator/validator@sha256:a7446b374135ce30eb9b6ca764b180c48abe7bf74dd45b7f12f79874c276676b" # latest of 2026-11-17
 PA11Y_IMAGE="ghcr.io/puppeteer/puppeteer@sha256:295736410101eefe149e2cf39c54837072d7edb39b9edc4f491b99986b4702e4" # 25.18.1, matches tools/pa11y
-HOST="niklastshiang.github.io"
+HOST="example.org"
 SUB="saeksiboii"
 
 step() { printf '\n== %s\n' "$1"; }
@@ -28,6 +29,7 @@ build() { # <destination> [extra config file]
   local config="hugo.toml"
   [[ $# -gt 1 ]] && config="hugo.toml,$2"
   scripts/hugo build --source exampleSite --config "$config" --destination "$1" \
+    --baseURL "https://$HOST/$SUB/" \
     --gc --minify --panicOnWarning --printI18nWarnings --printPathWarnings --quiet
 }
 

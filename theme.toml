@@ -3,7 +3,7 @@ license = "GPL-3.0-or-later"
 licenselink = "https://github.com/niklastshiang/saeksiboii/blob/main/LICENSE"
 description = "A loud personal site with a full-bleed photo, projects and a blog. No JavaScript, light and dark, one or more languages."
 homepage = "https://github.com/niklastshiang/saeksiboii"
-demosite = "https://niklastshiang.github.io/saeksiboii/"
+demosite = "https://saeksiboii.tshia.ng/"
 tags = ["personal", "portfolio", "blog", "projects", "multilingual", "dark", "light", "responsive", "accessibility", "no-javascript", "minimal", "bold"]
 features = [
   "No JavaScript, no cookies, no external requests",
