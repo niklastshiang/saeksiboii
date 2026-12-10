@@ -6,7 +6,7 @@ modules only accept versions with three numbers. Read the notes of a
 release before you update: they say when a site has to change its
 configuration or content.
 
-## Release 4 (unreleased)
+## Release 4 (v4.0.0, 2026-12-10)
 
 - Projects can have their own colours. `colors:` in a project's front matter
   takes the same keys as `params.colors` (`accent`, `on_accent`,
