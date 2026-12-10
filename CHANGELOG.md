@@ -21,13 +21,13 @@ tags beginning with `v` are announced (`.github/workflows/announce.yml`).
   in Release 2. No soft shadows on buttons, tags, the navigation, the footer
   icons, the gallery, quotes, inline code, pictures or the empty state; the
   footer line and `hr` are plain lines again.
-- The visitor counter has its pixel digits back (`assets/counter.svg`).
+- The visitor counter stays text, now in a flat display on the card colour.
 - Gone again: the tokens `--nm-bg-dark`, `--nm-bg-light`, `--nm-card-dark`,
   `--nm-card-light`, the wrapper elements `card__well`, `card__chip`,
   `project__well`, `post-item__frame`, `figure__frame`, `carousel-tray` and
-  `chip`, and the `.visually-hidden` class. A site that styles them itself
-  can drop those rules.
-- Stays: the `bluesky` mark, the padded code blocks and colours per project.
+  `chip`. A site that styles them itself can drop those rules.
+- Stays: the `bluesky` mark, the padded code blocks, colours per project and
+  the `.visually-hidden` class.
 - Nothing to configure.
 
 ## Release 4 (v4.0.0, 2026-12-10)

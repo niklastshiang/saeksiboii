@@ -323,8 +323,21 @@ main > article pre,
   font-size: 15px;
 }
 
-.counter img {
-  image-rendering: pixelated;
+/* The digits sit in a small flat display on the card colour. */
+.counter__digits {
+  padding: 8px 16px;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.3em;
+}
+
+@media (forced-colors: active) {
+  .counter__digits {
+    border: 1px solid CanvasText;
+  }
 }
 
 /* A kaomoji does not break in the middle. */
