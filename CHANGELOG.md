@@ -6,6 +6,15 @@ modules only accept versions with three numbers. Read the notes of a
 release before you update: they say when a site has to change its
 configuration or content.
 
+Release notes (owner, 2026-12-10): the notes of a release fit one Telegram
+message, at most 3,500 characters of Markdown (Taaada announces them in the
+owner's channel; more than three messages are not announced at all). Each
+release has a catcher, the one thing it is about: its title on GitHub is
+`Release <n>: <catcher>` (for example "Release 4: project colours"), the first
+paragraph of its notes says the catcher in one or two sentences, and the README
+shows the latest release's catcher near its top, linked to the release. Only
+tags beginning with `v` are announced (`.github/workflows/announce.yml`).
+
 ## Release 4 (v4.0.0, 2026-12-10)
 
 - Projects can have their own colours. `colors:` in a project's front matter
