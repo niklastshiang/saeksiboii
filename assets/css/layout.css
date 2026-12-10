@@ -40,9 +40,34 @@ main,
   text-decoration: none;
 }
 
+/* Away from the photo the links are pills: the current page is pressed in
+   (not by colour alone, it is also accent text), the language switch raised
+   and pressed in under the pointer. On the home page the header lies on the
+   photo and stays plain text. */
+body:not(.is-home) .main-nav a,
+body:not(.is-home) .language-switch a {
+  display: block;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  transition: box-shadow 0.2s, color 0.2s;
+}
+
+body:not(.is-home) .main-nav ul {
+  gap: 0.25rem;
+}
+
+body:not(.is-home) .language-switch a {
+  padding: 6px 14px;
+  box-shadow: 3px 3px 7px var(--nm-dark), -3px -3px 7px var(--nm-light);
+}
+
+.site-header a[aria-current="page"],
+body:not(.is-home) .language-switch a:hover {
+  box-shadow: inset 4px 4px 9px var(--nm-dark), inset -4px -4px 9px var(--nm-light);
+}
+
 .site-header a[aria-current="page"] {
-  text-decoration: underline 3px var(--accent);
-  text-underline-offset: 0.35em;
+  color: var(--accent);
 }
 
 main {
@@ -113,6 +138,39 @@ main > article ul,
   padding-left: 1.25em;
 }
 
+/* In running text: a quote is a pressed-in well, inline code is pressed in,
+   a picture from the figure shortcode sits in a raised frame. */
+main > article blockquote,
+.prose blockquote {
+  margin: 0;
+  padding: 22px 26px;
+  border-radius: 24px;
+  box-shadow: inset 5px 5px 10px var(--nm-dark), inset -5px -5px 10px var(--nm-light);
+  font-family: var(--font);
+  font-weight: 500;
+}
+
+main > article :not(pre) > code,
+.prose :not(pre) > code {
+  padding: 3px 9px;
+  border-radius: 8px;
+  box-shadow: inset 3px 3px 6px var(--nm-dark), inset -3px -3px 6px var(--nm-light);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.figure__frame {
+  width: fit-content;
+  max-width: 100%;
+  padding: 12px;
+  border-radius: 34px;
+  box-shadow: 5px 5px 12px var(--nm-dark), -5px -5px 12px var(--nm-light);
+}
+
+.figure__frame img {
+  border-radius: 22px;
+}
+
 .site-footer {
   display: flex;
   flex-direction: column;
@@ -123,9 +181,19 @@ main > article ul,
   line-height: 1.5;
 }
 
-.site-footer::before {
+/* An engraved groove: a dark line on top of a light one. */
+.site-footer::before,
+main > article hr,
+.prose hr {
   content: "";
-  border-top: 1px solid var(--line);
+  height: 0;
+  margin-block: 0;
+  border: 0;
+  border-top: 1px solid var(--nm-dark);
+  border-bottom: 1px solid var(--nm-light);
+}
+
+.site-footer::before {
   margin-bottom: 14px;
 }
 
@@ -146,6 +214,37 @@ main > article ul,
   color: var(--fg);
   font-family: var(--font);
   font-weight: 500;
+}
+
+/* A profile: a round raised chip with the mark, the name beside it; the chip
+   sinks in under the pointer. A profile without a mark is just the name. */
+.profiles a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.profiles .chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  box-shadow: 5px 5px 12px var(--nm-dark), -5px -5px 12px var(--nm-light);
+  transition: box-shadow 0.2s;
+}
+
+.profiles a:hover .chip {
+  box-shadow: inset 4px 4px 9px var(--nm-dark), inset -4px -4px 9px var(--nm-light);
+}
+
+.profiles .icon {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  vertical-align: 0;
 }
 
 /* The brand mark sits before the name and takes the link's colour; the
@@ -314,8 +413,15 @@ main > article ul,
   font-size: 15px;
 }
 
-.counter img {
-  image-rendering: pixelated;
+/* The number on a pressed-in display. */
+.counter__digits {
+  padding: 8px 16px;
+  border-radius: 12px;
+  box-shadow: inset 3px 3px 7px var(--nm-dark), inset -3px -3px 7px var(--nm-light);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.3em;
 }
 
 /* A kaomoji does not break in the middle. */

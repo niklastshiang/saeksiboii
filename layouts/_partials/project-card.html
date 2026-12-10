@@ -13,15 +13,15 @@
   <p class="badge">{{ T "new_badge" }}</p>
   {{- end }}
   {{- if $shot }}
-  {{ partial "image.html" (dict "img" $shot "dark" $shotDark "alt" "" "class" "card__shot" "sizes" "(min-width: 1040px) 480px, 100vw") }}
+  <div class="card__frame">{{ partial "image.html" (dict "img" $shot "dark" $shotDark "alt" "" "class" "card__shot" "sizes" "(min-width: 1040px) 480px, 100vw") }}</div>
   {{- else }}
   {{- with .Params.cover }}{{ with $.Resources.GetMatch . }}
-  {{ partial "image.html" (dict "img" . "alt" "" "width" 200 "class" "card__cover" "sizes" "220px") }}
+  <div class="card__well">{{ partial "image.html" (dict "img" . "alt" "" "width" 200 "class" "card__cover" "sizes" "220px") }}</div>
   {{- end }}{{ end }}
   {{- end }}
   <div class="card__meta">
     {{- if $shot }}{{ with .Params.cover }}{{ with $.Resources.GetMatch . }}
-    {{ partial "image.html" (dict "img" . "alt" "" "width" 44 "class" "card__icon") }}
+    <div class="card__chip">{{ partial "image.html" (dict "img" . "alt" "" "width" 44 "class" "card__icon") }}</div>
     {{- end }}{{ end }}{{ end }}
     {{ partial "project-meta.html" . }}
   </div>

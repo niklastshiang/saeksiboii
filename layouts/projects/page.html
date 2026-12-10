@@ -2,7 +2,7 @@
   <article class="project{{ if .Params.highlight }} project--highlight{{ end }}">
     <header class="project__header">
       {{- with .Params.cover }}{{ with $.Resources.GetMatch . }}
-      {{ partial "image.html" (dict "img" . "alt" "" "width" 96 "class" "project__cover" "sizes" "96px" "priority" true) }}
+      <div class="project__well">{{ partial "image.html" (dict "img" . "alt" "" "width" 96 "class" "project__cover" "sizes" "96px" "priority" true) }}</div>
       {{- end }}{{ end }}
       <h1>{{ .Title }}</h1>
       {{- if .Params.highlight }}
@@ -31,7 +31,9 @@
       <h2 id="gallery">{{ T "screenshots" }}</h2>
       {{- /* A carousel without script, as on stickler.tshia.ng: the row
              scrolls sideways and snaps (CSS in components.css). tabindex
-             lets keyboard users focus it and move with the arrow keys. */}}
+             lets keyboard users focus it and move with the arrow keys. The tray
+             around it is the pressed-in frame; the position dots render in it. */}}
+      <div class="carousel-tray">
       <div class="carousel" tabindex="0" role="region" aria-labelledby="gallery">
         <ul class="slides">
         {{- range . }}
@@ -44,6 +46,7 @@
           </li>
         {{- end }}
         </ul>
+      </div>
       </div>
       {{- /* Credits for what the pictures show (e.g. a song's licence),
              small under the carousel. Markdown, so links work. */}}

@@ -6,6 +6,34 @@ modules only accept versions with three numbers. Read the notes of a
 release before you update: they say when a site has to change its
 configuration or content.
 
+## Release 3 (unreleased)
+
+- Small neumorphism details: soft double shadows make things look raised or
+  pressed in. Structure, colours, fonts and radii stay. Raised: secondary
+  buttons (pressed in under the pointer), the lit primary buttons, the small
+  icon on a project card, footer profile icons, the language switch, pictures
+  from the `figure` shortcode. Pressed in: screenshots, covers and blog
+  thumbnails in frames and wells, tags, the current page in the navigation,
+  blog rows under the pointer, the gallery tray and its dots, quotes and
+  inline code, the empty state, the counter. The footer line and `hr` are an
+  engraved groove. On the home page the header stays plain text on the photo.
+  Body text, cards and the orange card stay flat; there are no shadows in
+  print and a border instead in forced-colours mode.
+- New design tokens `--nm-bg-dark`, `--nm-bg-light`, `--nm-card-dark`,
+  `--nm-card-light` (the shadow colours per scheme). The orange card's pair
+  and the primary buttons' lit and shaded edges are mixed from `--orange`
+  with `color-mix()`, so `params.colors` keeps working.
+- The visitor counter is text now, not a pixel image: the number, six digits,
+  in a pressed-in display. `assets/counter.svg` is gone. Screen readers still
+  get the `counter_alt` text.
+- New markup: wrapper elements around project, post and figure images
+  (`card__frame`, `card__well`, `card__chip`, `project__well`,
+  `post-item__frame`, `figure__frame`, `carousel-tray` around the gallery) and around the footer icons (`chip`),
+  and a `.visually-hidden` class. A site that overrides these templates or
+  styles these elements itself may need to adjust.
+- A `bluesky` mark in `data/icons.yaml` (Simple Icons, CC0).
+- Nothing to configure for a site that uses the theme's templates and CSS.
+
 ## Release 2 (v2.0.0, 2026-12-01)
 
 - An overview of all tags at `/tags/`, A to Z, and an "All tags" link on

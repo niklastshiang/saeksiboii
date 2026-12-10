@@ -21,7 +21,7 @@
 {{- $dark := false -}}
 {{- with .Get "dark" }}{{ $dark = $.Page.Resources.GetMatch . }}{{ end -}}
 <figure>
-  {{ partial "image.html" (dict "img" $img "alt" (.Get "alt") "dark" $dark "pixel" (eq (.Get "pixel") "true") "sizes" "(min-width: 44rem) 40rem, 100vw") }}
+  <div class="figure__frame">{{ partial "image.html" (dict "img" $img "alt" (.Get "alt") "dark" $dark "pixel" (eq (.Get "pixel") "true") "sizes" "(min-width: 44rem) 40rem, 100vw") }}</div>
   {{- with .Get "caption" }}
   <figcaption>{{ . | $.Page.RenderString }}</figcaption>
   {{- end }}

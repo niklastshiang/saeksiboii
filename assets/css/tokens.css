@@ -28,6 +28,22 @@
   /* Small things: status, date, tags, "New!", kaomojis. */
   --font-mono: "Space Mono", ui-monospace, monospace;
 
+  /* Neumorphism: every shadow is a pair, a dark one towards the bottom
+     right and a light one towards the top left, in the colour the surface
+     would take in shade and in light. One pair for things on the page
+     background, one for things on a card. */
+  --nm-bg-dark: #090807;
+  --nm-bg-light: #221e1b;
+  --nm-card-dark: #12100e;
+  --nm-card-light: #2f2824;
+
+  /* The pair the components use: the one of the surface they sit on. Cards
+     and rows set the card pair, the orange card one mixed from the accent. */
+  --nm-dark: var(--nm-bg-dark);
+  --nm-light: var(--nm-bg-light);
+  --nm-orange-dark: color-mix(in srgb, var(--orange) 80%, #000);
+  --nm-orange-light: color-mix(in srgb, var(--orange) 65%, #fff);
+
   --space: 1rem;
   --gutter: clamp(20px, 5vw, 64px);
   --container: 1040px;
@@ -46,5 +62,9 @@
     --fg: #1c1613;
     --muted: #5c5047;
     --accent: var(--accent-light);
+    --nm-bg-dark: #d1cdc8;
+    --nm-bg-light: #ffffff;
+    --nm-card-dark: #c9c2b9;
+    --nm-card-light: #fffffb;
   }
 }

@@ -68,7 +68,7 @@ anyone can use. It was built there and still runs there; the history before the 
 ### No JavaScript, still fun
 
 - **Kaomojis** at the end of posts, in empty lists and on the 404 page. (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧
-- **A visitor counter like it's 1999,** with pixel digits. It counts nothing: you set the
+- **A visitor counter like it's 1999,** as digits in a pressed-in display. It counts nothing: you set the
   number.
 - **A "this site runs without JavaScript" badge** in the footer.
 - **`curl` your site.** The start page also exists as plain text with ANSI colours in your
@@ -160,7 +160,7 @@ enableRobotsTXT = true
   now = "/now"              # a page linked as "Now" from the start page; leave out for none
 
   # Profiles in the footer and in the JSON-LD (sameAs), in this order.
-  # icon: one of signal, telegram, github, mastodon (data/icons.yaml).
+  # icon: one of signal, telegram, github, mastodon, bluesky (data/icons.yaml).
   [[params.profiles]]
     name = "Mastodon"
     icon = "mastodon"

@@ -1,5 +1,5 @@
 {{- /* The made-up visitor counter in the footer,
-       shown when the site sets params.counter to the number to show. */ -}}
-{{- $n := site.Params.counter -}}
-{{- $svg := resources.Get "counter.svg" | resources.ExecuteAsTemplate "counter.svg" (dict "n" $n) | minify | fingerprint -}}
-<p class="counter"><img src="{{ $svg.RelPermalink }}" width="98" height="28" alt="{{ T "counter_alt" (dict "n" (printf "%06d" $n)) }}"></p>
+       shown when the site sets params.counter to the number to show.
+       The digits are for the eyes only; screen readers get the sentence. */ -}}
+{{- $n := printf "%06d" site.Params.counter -}}
+<p class="counter"><span class="counter__digits" aria-hidden="true">{{ $n }}</span><span class="visually-hidden">{{ T "counter_alt" (dict "n" $n) }}</span></p>
