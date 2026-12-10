@@ -6,14 +6,14 @@ modules only accept versions with three numbers. Read the notes of a
 release before you update: they say when a site has to change its
 configuration or content.
 
-## Release 3 (unreleased)
+## Release 3 (v3.0.0, 2026-12-10)
 
 - Small neumorphism details: soft double shadows make things look raised or
   pressed in. Structure, colours, fonts and radii stay. Raised: secondary
   buttons (pressed in under the pointer), the lit primary buttons, the small
   icon on a project card, footer profile icons, the language switch, pictures
-  from the `figure` shortcode. Pressed in: screenshots, covers and blog
-  thumbnails in frames and wells, tags, the current page in the navigation,
+  from the `figure` shortcode. Pressed in: covers (in wells) and blog
+  thumbnails in frames, tags, the current page in the navigation,
   blog rows under the pointer, the gallery tray and its dots, quotes and
   inline code, the empty state, the counter. The footer line and `hr` are an
   engraved groove. On the home page the header stays plain text on the photo.
@@ -27,10 +27,11 @@ configuration or content.
   in a pressed-in display. `assets/counter.svg` is gone. Screen readers still
   get the `counter_alt` text.
 - New markup: wrapper elements around project, post and figure images
-  (`card__frame`, `card__well`, `card__chip`, `project__well`,
+  (`card__well`, `card__chip`, `project__well`,
   `post-item__frame`, `figure__frame`, `carousel-tray` around the gallery) and around the footer icons (`chip`),
   and a `.visually-hidden` class. A site that overrides these templates or
   styles these elements itself may need to adjust.
+- Fenced code blocks (`pre`) in text get padding, rounded corners and sideways scrolling for long lines; the highlighter's background stays and there is no shadow.
 - A `bluesky` mark in `data/icons.yaml` (Simple Icons, CC0).
 - Nothing to configure for a site that uses the theme's templates and CSS.
 

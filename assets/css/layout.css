@@ -159,6 +159,15 @@ main > article :not(pre) > code,
   font-size: 0.9em;
 }
 
+/* A fenced code block: padded and rounded, long lines scroll inside it. The
+   highlighter keeps its own background; no shadow. */
+main > article pre,
+.prose pre {
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-row);
+  overflow-x: auto;
+}
+
 .figure__frame {
   width: fit-content;
   max-width: 100%;
@@ -240,7 +249,7 @@ main > article hr,
   box-shadow: inset 4px 4px 9px var(--nm-dark), inset -4px -4px 9px var(--nm-light);
 }
 
-.profiles .icon {
+.profiles .chip .icon {
   width: 18px;
   height: 18px;
   margin: 0;

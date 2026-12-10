@@ -145,20 +145,13 @@
   font-size: 18px;
 }
 
-/* The screenshot in a pressed-in frame, the small icon on a raised chip. */
-.card__frame {
-  padding: 10px;
-  border-radius: 28px;
-  box-shadow: inset 5px 5px 11px var(--nm-dark), inset -5px -5px 11px var(--nm-light);
-}
-
 .card__shot {
   width: 100%;
   aspect-ratio: 10 / 7;
   object-fit: cover;
-  border-radius: 18px;
 }
 
+/* The small icon sits on a raised chip. */
 .card__chip {
   padding: 6px;
   border-radius: 16px;

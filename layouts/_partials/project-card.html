@@ -13,7 +13,7 @@
   <p class="badge">{{ T "new_badge" }}</p>
   {{- end }}
   {{- if $shot }}
-  <div class="card__frame">{{ partial "image.html" (dict "img" $shot "dark" $shotDark "alt" "" "class" "card__shot" "sizes" "(min-width: 1040px) 480px, 100vw") }}</div>
+  {{ partial "image.html" (dict "img" $shot "dark" $shotDark "alt" "" "class" "card__shot" "sizes" "(min-width: 1040px) 480px, 100vw") }}
   {{- else }}
   {{- with .Params.cover }}{{ with $.Resources.GetMatch . }}
   <div class="card__well">{{ partial "image.html" (dict "img" . "alt" "" "width" 200 "class" "card__cover" "sizes" "220px") }}</div>
