@@ -3,8 +3,10 @@
        tokens.css in every bundle. accent: the accent surface and accent
        text on dark; accent_light: accent text on light backgrounds and in
        print, mixed from accent when missing; on_accent: text on the accent
-       surface. Values are CSS colours, accent a hex value (the link
-       preview images are filled with it). */ -}}
+       surface; accent_dark: accent text on dark backgrounds, accent when
+       missing. Values are CSS colours, accent a hex value (the link
+       preview images are filled with it). A project's own colors: are
+       handled by project-colors.html. */ -}}
 {{- $css := false -}}
 {{- with site.Params.colors -}}
   {{- $rules := slice -}}
@@ -13,8 +15,15 @@
     {{- $rules = $rules | append (printf "--accent-light: %s;" .) }}
   {{- end -}}
   {{- with .on_accent }}{{ $rules = $rules | append (printf "--on-orange: %s;" .) }}{{ end -}}
+  {{- /* Accent text on dark needs --accent set here, which would hide the
+         light scheme's rule from tokens.css; so that rule comes again. */ -}}
+  {{- $light := "" -}}
+  {{- with .accent_dark }}
+    {{- $rules = $rules | append (printf "--accent-dark: %s;" .) "--accent: var(--accent-dark);" }}
+    {{- $light = "@media (prefers-color-scheme: light) {\n  :root {\n    --accent: var(--accent-light);\n  }\n}\n" }}
+  {{- end -}}
   {{- with $rules }}
-    {{- $css = resources.FromString "css/colors.css" (printf ":root {\n  %s\n}\n" (delimit . "\n  ")) }}
+    {{- $css = resources.FromString "css/colors.css" (printf ":root {\n  %s\n}\n%s" (delimit . "\n  ") $light) }}
   {{- end -}}
 {{- end -}}
 {{- return $css -}}

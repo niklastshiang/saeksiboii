@@ -1,0 +1,115 @@
+{{- /*
+  The colours of one page as CSS, or false. Input: a dict, either
+  (dict "page" <project page>) or (dict "site" true).
+  With `colors:` in its front matter (the same keys as params.colors:
+  accent, on_accent, accent_light, accent_dark) it returns a dict:
+    class  a class name made from the colour values, so projects with the
+           same colours share it, in every language. It goes on <html> of
+           the project's page and on the project's card.
+    css    the rules for that class.
+  Nothing is written into the page: a Content-Security-Policy with
+  style-src 'self' forbids style attributes and <style>, so the rules go
+  into the one stylesheet (head.html, via project-colors-css.html).
+  With (dict "site" true) it returns the same for the site's own colours,
+  as the class "pc-site" (a coloured page puts it on the section of the
+  other projects' cards, which keep the site's colours).
+
+  A key a project leaves out comes from the site (params.colors, then the
+  theme's defaults in tokens.css). Two follow the project's own accent when
+  it has one: accent_light is mixed from it, as for the site, and
+  accent_dark is it. Otherwise a project that sets only accent would get
+  the site's accent text next to its own surface.
+*/ -}}
+{{- $tokens := (resources.Get "css/tokens.css").Content -}}
+{{- $def := dict -}}
+{{- range $name := slice "orange" "on-orange" "accent-light" -}}
+  {{- with findRESubmatch (printf `--%s:\s*([^;]+);` $name) $tokens -}}
+    {{- $def = merge $def (dict $name (index (index . 0) 1)) -}}
+  {{- else -}}
+    {{- errorf "project-colors.html: --%s not found in tokens.css" $name -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $site := site.Params.colors | default dict -}}
+{{- $s := dict -}}
+{{- $s = merge $s (dict "accent" (or $site.accent (index $def "orange"))) -}}
+{{- $s = merge $s (dict "on" (or $site.on_accent (index $def "on-orange"))) -}}
+{{- $s = merge $s (dict "light" (or $site.accent_light (cond (isset $site "accent") (printf "color-mix(in oklab, %s 62%%, black)" $site.accent) (index $def "accent-light")))) -}}
+{{- $s = merge $s (dict "dark" (or $site.accent_dark $s.accent)) -}}
+
+{{- $own := false -}}
+{{- $r := $s -}}
+{{- $class := "pc-site" -}}
+{{- if not .site -}}
+  {{- with .page.Params.colors -}}
+    {{- if not (reflect.IsMap .) }}{{ errorf "colors: must be a map of accent, on_accent, accent_light, accent_dark" }}{{ end -}}
+    {{- $c := . -}}
+    {{- range $k, $v := $c -}}
+      {{- if not (in (slice "accent" "on_accent" "accent_light" "accent_dark") $k) -}}
+        {{- errorf "colors: unknown key %q (accent, on_accent, accent_light, accent_dark)" $k -}}
+      {{- end -}}
+      {{- if findRE `[;{}<>\\/]` (printf "%v" $v) -}}
+        {{- errorf "colors: %q is not a CSS colour: %q" $k $v -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $own = true -}}
+    {{- $accent := or $c.accent $s.accent -}}
+    {{- $r = dict
+        "accent" $accent
+        "on" (or $c.on_accent $s.on)
+        "light" (or $c.accent_light (cond (isset $c "accent") (printf "color-mix(in oklab, %s 62%%, black)" $c.accent) $s.light))
+        "dark" (or $c.accent_dark (cond (isset $c "accent") $c.accent $s.dark)) -}}
+    {{- $class = printf "pc-%s" (substr (md5 (printf "%s|%s|%s|%s" $r.accent $r.on $r.light $r.dark)) 0 8) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $ret := false -}}
+{{- if or $own .site -}}
+  {{- $css := printf `.%[1]s {
+  --orange: %[2]s;
+  --on-orange: %[3]s;
+  --accent-light: %[4]s;
+  --accent-dark: %[5]s;
+  --accent: var(--accent-dark);
+  --nm-orange-dark: color-mix(in srgb, var(--orange) 80%%, #000);
+  --nm-orange-light: color-mix(in srgb, var(--orange) 65%%, #fff);
+}
+@media (prefers-color-scheme: light) {
+  .%[1]s {
+    --accent: var(--accent-light);
+  }
+}
+@media print {
+  .%[1]s {
+    --accent: var(--accent-light);
+  }
+}
+` $class $r.accent $r.on $r.light $r.dark -}}
+  {{- if $own -}}
+    {{- /* The orange card's dark badge and button are made from the text
+           colour on the accent in the default design (dark on orange). A
+           project may have light text on a dark surface, which would make
+           them light on light; so on a project's own colours they are a deep
+           shade of its accent, with the light text of the default. */ -}}
+    {{- /* The current gallery dot is filled with the accent surface, which
+           may be as dark as the page (night blue on dark); the accent text
+           colour stands out on it. */ -}}
+    {{- $css = printf `%[2]s.%[1]s .slides li::scroll-marker:target-current {
+  background: var(--accent);
+}
+.%[1]s.card--highlight {
+  --accent-ink: color-mix(in srgb, var(--orange) 35%%, #000);
+}
+.%[1]s.card--highlight .badge {
+  background: var(--accent-ink);
+}
+.%[1]s.card--highlight .button--primary,
+.%[1]s.card--highlight .button--primary:hover {
+  --nm-glow: color-mix(in srgb, var(--accent-ink) 85%%, #fff);
+  background: var(--accent-ink);
+}
+` $class $css -}}
+  {{- end -}}
+  {{- $ret = dict "class" $class "css" $css -}}
+{{- end -}}
+{{- return $ret -}}

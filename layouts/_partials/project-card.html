@@ -8,7 +8,7 @@
   {{- $shot = $.Resources.GetMatch .src }}
   {{- with .dark }}{{ $shotDark = $.Resources.GetMatch . }}{{ end }}
 {{- end -}}
-<article class="card{{ if $hl }} card--highlight{{ end }}">
+<article class="card{{ if $hl }} card--highlight{{ end }}{{ with partial "project-colors.html" (dict "page" .) }} {{ .class }}{{ end }}">
   {{- if $hl }}
   <p class="badge">{{ T "new_badge" }}</p>
   {{- end }}

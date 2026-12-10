@@ -196,11 +196,44 @@ menus:
   accent = "#2f6fdf"        # the accent surface, buttons, accent text on dark
   on_accent = "#ffffff"     # text on the accent surface
   accent_light = "#1d4a9e"  # accent text on light backgrounds and in print
+  accent_dark = "#8ab4f8"   # accent text on dark backgrounds
 ```
 
-All three are optional. Without `accent_light`, the theme mixes it from `accent` and black.
+All four are optional. Without `accent_light`, the theme mixes it from `accent` and black.
+Without `accent_dark`, accent text on dark backgrounds is `accent` itself, as before. Set it when
+your accent surface is too dark to be text on a dark page. The key sets `--accent-dark`; the
+link-preview images are filled with `accent`, which must then be a hex value.
 Check the contrast of your own colours; the default orange is checked, and so is the demo's
 lilac (`accent = "#cf7bd8"`, `accent_light = "#83339e"`).
+
+#### Colours per project
+
+A project can have colours of its own. Its page, the whole page including navigation and footer,
+and its card on the start page and in the project list then use them; every other page keeps the
+site's colours. Put the same four keys under `colors:` in the project's front matter:
+
+```yaml
+colors:
+  accent: "#183a63"        # a night blue surface ...
+  on_accent: "#ffffff"     # ... with white text on it
+  accent_light: "#1a5fb4"  # blue text on light backgrounds
+  accent_dark: "#99c1f1"   # and a lighter blue on dark ones
+```
+
+A key you leave out comes from the site's `params.colors`, then from the theme's defaults. Two
+follow the project's own `accent` when it sets one: `accent_light` is mixed from it, `accent_dark`
+is it. A project that sets only `accent` therefore does not get the site's accent text next to its
+own surface. Set `on_accent` as well if the surface is dark or very light.
+
+The rules are written into the theme's one stylesheet at build time, as one small class per set of
+colours (`pc-` and a hash of the values) on the page's `<html>` and on the card. No `style`
+attribute and no `<style>` element, so a Content-Security-Policy with `style-src 'self'` stays as
+strict as it is. A site with no `colors:` in any project gets exactly the CSS and HTML it got before.
+Colours go in each language file of the project; Hugo has no shared front matter for the files of
+one page. The card of a highlighted project shows its deep shade of the accent for the "New!" badge
+and the primary button, not `on_accent`, so light text on a dark surface stays readable. Link
+previews of the project's page are filled with its `accent`. Check the contrast of the colours
+you pick, as for the site's.
 
 For anything else, put CSS into `assets/css/custom.css` in your site. The theme adds it at the
 end of its stylesheet, so it can change the custom properties in
@@ -273,6 +306,8 @@ image: shot-1.png         # for link previews
 weight: 10                # order; the highlighted project comes first
 featured: true            # show on the start page
 highlight: true           # the card in the accent colour; at most one project
+colors:                   # optional: own colours for the page and the card, see Colours
+  accent: "#2a9d8f"
 links:
   - label: "Download"
     url: "https://example.org/download"

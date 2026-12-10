@@ -30,11 +30,14 @@
 {{- /* Open Graph and Twitter card. The image comes from the page's
        front matter (image: in its bundle), then site.Params.image, then the
        photo of the home page, so every page has one. JPEG, because not every
-       service that builds link previews reads WebP. The orange fills transparent
+       service that builds link previews reads WebP. The accent fills transparent
        areas (the Stickler preview has a transparent background). Twitter takes title,
        description and image from the og: tags. */}}
 {{- $image := "" }}
-{{- $format := printf "1200x630 jpg q82 %s" ((site.Params.colors | default dict).accent | default "#e8873a") }}
+{{- $fill := (site.Params.colors | default dict).accent | default "#e8873a" }}
+{{- /* A project with its own accent fills with that. */}}
+{{- if and .IsPage (eq .Type "projects") }}{{ with .Params.colors }}{{ with .accent }}{{ $fill = . }}{{ end }}{{ end }}{{ end }}
+{{- $format := printf "1200x630 jpg q82 %s" $fill }}
 {{- with .Params.image }}{{ with $.Resources.GetMatch . }}{{ $image = (.Fill $format).Permalink }}{{ end }}{{ end }}
 {{- if and (not $image) site.Params.image }}{{ with resources.Get site.Params.image }}{{ $image = (.Fill $format).Permalink }}{{ end }}{{ end }}
 {{- if not $image }}{{ with site.Home.Params.hero }}{{ with site.Home.Resources.GetMatch . }}{{ $image = (.Fill $format).Permalink }}{{ end }}{{ end }}{{ end }}
@@ -64,10 +67,15 @@
 {{- with resources.Get "css/custom.css" }}{{ $css = $css | append "css/custom.css" }}{{ end -}}
 {{- /* The site's colours (params.colors) right after the tokens. */ -}}
 {{- $colors := partial "colors-css.html" . -}}
+{{- /* The colours of projects with their own colors: right after them. */ -}}
+{{- $projectColors := partialCached "project-colors-css.html" . site.Language.Lang -}}
 {{- $res := slice -}}
 {{- range $css }}
   {{- $res = $res | append (resources.Get .) }}
-  {{- if and (eq . "css/tokens.css") $colors }}{{ $res = $res | append $colors }}{{ end }}
+  {{- if eq . "css/tokens.css" }}
+    {{- if $colors }}{{ $res = $res | append $colors }}{{ end }}
+    {{- if $projectColors }}{{ $res = $res | append $projectColors }}{{ end }}
+  {{- end }}
 {{- end -}}
 {{- $css = $res | resources.Concat "css/site.css" | minify | fingerprint }}
 <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32">

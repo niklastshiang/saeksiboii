@@ -1,0 +1,21 @@
+{{- /*
+  The rules for every project that has its own colors: in its front matter,
+  as a stylesheet resource, or false when no project has any. head.html adds
+  it to the one stylesheet of every page, because the policy of a site may
+  allow no inline styles. Includes the class pc-site for the site's own
+  colours, which a coloured page puts on the section of the other
+  projects' cards. Cached per language by head.html.
+*/ -}}
+{{- $rules := dict -}}
+{{- range partial "projects.html" . -}}
+  {{- with partial "project-colors.html" (dict "page" .) -}}
+    {{- $rules = merge $rules (dict .class .css) -}}
+  {{- end -}}
+{{- end -}}
+{{- $res := false -}}
+{{- if $rules -}}
+  {{- $css := (partial "project-colors.html" (dict "site" true)).css -}}
+  {{- range $class, $rule := $rules }}{{ $css = printf "%s%s" $css $rule }}{{ end -}}
+  {{- $res = resources.FromString "css/project-colors.css" $css -}}
+{{- end -}}
+{{- return $res -}}

@@ -1,5 +1,8 @@
 <!doctype html>
-<html lang="{{ site.Language.Lang }}">
+{{- /* The class that carries a project's own colours (project-colors.html). */ -}}
+{{- $pageColors := "" -}}
+{{- if and .IsPage (eq .Type "projects") }}{{ with partial "project-colors.html" (dict "page" .) }}{{ $pageColors = .class }}{{ end }}{{ end }}
+<html lang="{{ site.Language.Lang }}"{{ with $pageColors }} class="{{ . }}"{{ end }}>
 <head>
   {{ partial "head.html" . }}
 </head>

@@ -6,6 +6,27 @@ modules only accept versions with three numbers. Read the notes of a
 release before you update: they say when a site has to change its
 configuration or content.
 
+## Release 4 (unreleased)
+
+- Projects can have their own colours. `colors:` in a project's front matter
+  takes the same keys as `params.colors` (`accent`, `on_accent`,
+  `accent_light`, `accent_dark`). The project's whole page, including
+  navigation and footer, and its card on the start page and the project list
+  use them; the rest of the site keeps the site's colours. A missing key comes
+  from the site; `accent_light` and `accent_dark` follow the project's own
+  `accent` when it sets one. The rules go into the theme's one stylesheet as
+  a class per set of colours, so a policy with `style-src 'self'` is enough.
+  The link-preview image of the project's page is filled with its `accent`.
+  The demo's Field Notes uses it (teal).
+- New key `params.colors.accent_dark`: accent text on dark backgrounds, for an
+  accent surface that is too dark to be text on a dark page. Without it
+  `accent` is used, as before.
+- New partials `project-colors.html` and `project-colors-css.html`; `head.html`,
+  `baseof.html`, `project-card.html` and `projects/page.html` call them.
+- Nothing changes for a site that sets none of it: the HTML and the CSS are
+  byte for byte those of Release 3 (checked by building tshia.ng with both and
+  comparing `public/`).
+
 ## Release 3 (v3.0.0, 2026-12-10)
 
 - Small neumorphism details: soft double shadows make things look raised or

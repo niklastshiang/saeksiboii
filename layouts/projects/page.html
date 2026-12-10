@@ -59,7 +59,7 @@
 
   {{- $others := where (partial "projects.html" .) "Permalink" "!=" .Permalink }}
   {{- with $others }}
-  <section class="more-projects" aria-labelledby="more-projects">
+  <section class="more-projects{{ if partial "project-colors.html" (dict "page" $) }} pc-site{{ end }}" aria-labelledby="more-projects">
     <h2 id="more-projects">{{ T "more_projects" }}</h2>
     <div class="project-grid">
       {{- range . }}
