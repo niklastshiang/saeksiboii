@@ -15,6 +15,10 @@
   <a href="LICENSE"><img src="https://raw.githubusercontent.com/niklastshiang/saeksiboii/main/docs/badges/facts-license.svg" alt="license: GPL-3.0-or-later" /></a>
 </p>
 
+<p align="center">
+  <strong>Latest:</strong> <a href="https://github.com/niklastshiang/saeksiboii/releases/tag/v5.0.0">Release 5: This was a short trial: it's flat again</a>
+</p>
+
 <p align="center"><sub>Badges: <a href="scripts/badges">scripts/badges</a>, rendered with <a href="https://shieldcn.dev">shieldcn</a>.</sub></p>
 
 <p align="center">

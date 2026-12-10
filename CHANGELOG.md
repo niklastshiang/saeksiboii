@@ -15,7 +15,11 @@ paragraph of its notes says the catcher in one or two sentences, and the README
 shows the latest release's catcher near its top, linked to the release. Only
 tags beginning with `v` are announced (`.github/workflows/announce.yml`).
 
-## Release 5 (unreleased)
+## Release 5 (v5.0.0, 2026-12-10)
+
+This was a short trial: it's flat again. The neumorphism details of Release 3
+are gone, the theme looks as it did in Release 2; the visitor counter stays
+text.
 
 - The neumorphism details of Release 3 are gone: the theme is flat again, as
   in Release 2. No soft shadows on buttons, tags, the navigation, the footer
