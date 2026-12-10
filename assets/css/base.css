@@ -78,16 +78,6 @@ picture {
   image-rendering: pixelated;
 }
 
-/* Text for screen readers only. */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 /* Visible only when focused, for keyboard users. */
 .skip-link {
   position: absolute;

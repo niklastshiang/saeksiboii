@@ -68,7 +68,7 @@ anyone can use. It was built there and still runs there; the history before the 
 ### No JavaScript, still fun
 
 - **Kaomojis** at the end of posts, in empty lists and on the 404 page. (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧
-- **A visitor counter like it's 1999,** as digits in a pressed-in display. It counts nothing: you set the
+- **A visitor counter like it's 1999,** with pixel digits. It counts nothing: you set the
   number.
 - **A "this site runs without JavaScript" badge** in the footer.
 - **`curl` your site.** The start page also exists as plain text with ANSI colours in your

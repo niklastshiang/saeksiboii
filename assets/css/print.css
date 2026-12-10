@@ -3,10 +3,6 @@
    print_note (extras/print-note.css). */
 @media print {
   :root {
-    --nm-bg-dark: #ddd;
-    --nm-bg-light: #fff;
-    --nm-card-dark: #ddd;
-    --nm-card-light: #fff;
     --bg: #fff;
     --card: #fff;
     --card-hover: #fff;
@@ -29,17 +25,10 @@
     min-height: 0 !important;
   }
 
-  /* No shadows on paper; cards and rows get a thin outline instead. */
-  *,
-  *::before,
-  *::after {
-    box-shadow: none !important;
-  }
-
   .post-item,
   .card,
   .empty-state {
-    box-shadow: inset 0 0 0 1px var(--line) !important;
+    box-shadow: inset 0 0 0 1px var(--line);
     break-inside: avoid;
   }
 }

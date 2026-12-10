@@ -71,8 +71,6 @@
   --accent-light: %[4]s;
   --accent-dark: %[5]s;
   --accent: var(--accent-dark);
-  --nm-orange-dark: color-mix(in srgb, var(--orange) 80%%, #000);
-  --nm-orange-light: color-mix(in srgb, var(--orange) 65%%, #fff);
 }
 @media (prefers-color-scheme: light) {
   .%[1]s {
@@ -91,13 +89,7 @@
            project may have light text on a dark surface, which would make
            them light on light; so on a project's own colours they are a deep
            shade of its accent, with the light text of the default. */ -}}
-    {{- /* The current gallery dot is filled with the accent surface, which
-           may be as dark as the page (night blue on dark); the accent text
-           colour stands out on it. */ -}}
-    {{- $css = printf `%[2]s.%[1]s .slides li::scroll-marker:target-current {
-  background: var(--accent);
-}
-.%[1]s.card--highlight {
+    {{- $css = printf `%[2]s.%[1]s.card--highlight {
   --accent-ink: color-mix(in srgb, var(--orange) 35%%, #000);
 }
 .%[1]s.card--highlight .badge {
@@ -105,7 +97,6 @@
 }
 .%[1]s.card--highlight .button--primary,
 .%[1]s.card--highlight .button--primary:hover {
-  --nm-glow: color-mix(in srgb, var(--accent-ink) 85%%, #fff);
   background: var(--accent-ink);
 }
 ` $class $css -}}

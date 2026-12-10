@@ -8,7 +8,7 @@
     <article class="post-item{{ if .Params.image }} post-item--thumb{{ end }}">
       {{- $p := . }}
       {{- with .Params.image }}{{ with $p.Resources.GetMatch . }}
-      <div class="post-item__frame">{{ partial "image.html" (dict "img" . "alt" "" "class" "post-item__thumb" "sizes" "96px") }}</div>
+      {{ partial "image.html" (dict "img" . "alt" "" "class" "post-item__thumb" "sizes" "96px") }}
       {{- end }}{{ end }}
       <div class="post-item__body">
       <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
