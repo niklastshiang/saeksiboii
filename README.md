@@ -121,7 +121,24 @@ git submodule add https://github.com/niklastshiang/saeksiboii.git themes/saeksib
 theme = "saeksiboii"
 ```
 
-To try the demo locally:
+**Or as a Hugo module,** without a submodule. This needs [Go](https://go.dev/dl/) on every machine
+that builds the site. Leave out the line `theme = "saeksiboii"` and write instead:
+
+```toml
+[module]
+  [[module.imports]]
+    path = "github.com/niklastshiang/saeksiboii"
+```
+
+```console
+hugo mod init example.org/my-site
+hugo mod get github.com/niklastshiang/saeksiboii@v5.0.0
+```
+
+Go notes the version as `v5.0.0+incompatible` in your `go.mod`. That only means that the theme has
+no `go.mod` of its own; it works all the same.
+
+To try the demo locally (from a submodule or a clone):
 
 ```console
 cd themes/saeksiboii/exampleSite

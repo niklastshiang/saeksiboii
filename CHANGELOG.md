@@ -17,6 +17,12 @@ Claude writes on its own. Taaada announces only the title and the first
 paragraph in the owner's Telegram channel, and only for tags beginning with
 `v` (`.github/workflows/announce.yml`).
 
+The theme has no `go.mod` on purpose. Go wants the major version in the path of
+a module that has one (`.../saeksiboii/v6`), so with a `go.mod` every release
+would need a new path here, in every site and in the list of themes.gohugo.io.
+Without one, `github.com/niklastshiang/saeksiboii` works for every release
+(tried on 2026-12-15 with Hugo 0.170.1 and Go 1.27.5).
+
 ## Release 5 (v5.0.0, 2026-12-10)
 
 This was a short trial: it's flat again. The neumorphism details of Release 3
