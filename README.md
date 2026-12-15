@@ -121,7 +121,24 @@ git submodule add https://github.com/niklastshiang/saeksiboii.git themes/saeksib
 theme = "saeksiboii"
 ```
 
-To try the demo locally:
+**Or as a Hugo module,** without a submodule. This needs [Go](https://go.dev/dl/) on every machine
+that builds the site. Leave out the line `theme = "saeksiboii"` and write instead:
+
+```toml
+[module]
+  [[module.imports]]
+    path = "github.com/niklastshiang/saeksiboii"
+```
+
+```console
+hugo mod init example.org/my-site
+hugo mod get github.com/niklastshiang/saeksiboii@v5.0.0
+```
+
+Go notes the version as `v5.0.0+incompatible` in your `go.mod`. That only means that the theme has
+no `go.mod` of its own; it works all the same.
+
+To try the demo locally (from a submodule or a clone):
 
 ```console
 cd themes/saeksiboii/exampleSite
@@ -161,6 +178,7 @@ enableRobotsTXT = true
 [params]
   author = "Mister Säksiboii"
   description = "One sentence about you, for search engines and link previews."
+  home_title = "Mister Säksiboii: apps and books"  # optional: the start page's title in the tab and in search results
   now = "/now"              # a page linked as "Now" from the start page; leave out for none
 
   # Profiles in the footer and in the JSON-LD (sameAs), in this order.
@@ -476,6 +494,9 @@ The workflow [`.github/workflows/theme.yml`](.github/workflows/theme.yml) runs `
 on every push and pull request; on `main` it then uploads the demo to its web server.
 Dependabot keeps the actions and pa11y current. Changes are listed in
 [`CHANGELOG.md`](CHANGELOG.md).
+
+Questions, ideas and thanks are welcome as an
+[issue](https://github.com/niklastshiang/saeksiboii/issues/new/choose), in English or German.
 
 ---
 

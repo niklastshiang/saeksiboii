@@ -6,14 +6,32 @@ modules only accept versions with three numbers. Read the notes of a
 release before you update: they say when a site has to change its
 configuration or content.
 
-Release notes (owner, 2026-12-10): the notes of a release fit one Telegram
-message, at most 3,500 characters of Markdown (Taaada announces them in the
-owner's channel; more than three messages are not announced at all). Each
-release has a catcher, the one thing it is about: its title on GitHub is
-`Release <n>: <catcher>` (for example "Release 4: project colours"), the first
-paragraph of its notes says the catcher in one or two sentences, and the README
-shows the latest release's catcher near its top, linked to the release. Only
-tags beginning with `v` are announced (`.github/workflows/announce.yml`).
+Release notes (owner, 2026-12-10): each release has a catcher, the one thing
+it is about, said so that it tells and, where it fits, amuses. Its title on
+GitHub is `Release <n>: <catcher>` (for example "Release 4: project
+colours"), the first paragraph of its notes says the catcher in one or two
+sentences, and the README shows the latest release's catcher near its top,
+linked to the release. Before a release, Claude proposes the catcher and the
+first paragraph to the owner and settles both with him; the rest of the notes
+Claude writes on its own. Taaada announces only the title and the first
+paragraph in the owner's Telegram channel, and only for tags beginning with
+`v` (`.github/workflows/announce.yml`).
+
+The theme has no `go.mod` on purpose. Go wants the major version in the path of
+a module that has one (`.../saeksiboii/v6`), so with a `go.mod` every release
+would need a new path here, in every site and in the list of themes.gohugo.io.
+Without one, `github.com/niklastshiang/saeksiboii` works for every release
+(tried on 2026-12-15 with Hugo 0.170.1 and Go 1.27.5).
+
+## Not released yet
+
+- New key `params.home_title`: a longer title for the start page, in the
+  browser tab and in search results. Without it the title is the site's
+  `title`, as before; the name on the photo is always `title`. The demo uses
+  it to say that it is a Hugo theme, and its start page links to the
+  installation and to tshia.ng, a real site with the theme.
+- The README shows how to use the theme as a Hugo module.
+- Issues have a form for questions, ideas and thanks.
 
 ## Unreleased
 
