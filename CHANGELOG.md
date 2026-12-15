@@ -39,6 +39,9 @@ downloads, still without a line of JavaScript.
   shown whole instead of cropped to 10:7.
 - Links of a project: `ref:` points to a page of the site and fails the build
   when it is missing; `page: false` leaves a link off the project page.
+- Project card pictures load a smaller step on phones and tablets (the `sizes`
+  match the card's real width), so the start page weighs about 40 KB less on a
+  phone; they stay sharp up to a pixel ratio of 3.
 - `params.home_title`: a longer title for the start page, in the browser tab
   and in search results. Without it the title is the site's `title`.
 - The README shows how to use the theme as a Hugo module, and there is a form

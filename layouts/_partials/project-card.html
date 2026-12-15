@@ -35,7 +35,7 @@
   <p class="badge">{{ T "new_badge" }}</p>
   {{- end }}
   {{- if $shot }}
-  {{ partial "image.html" (dict "img" $shot "dark" $shotDark "alt" "" "class" (cond $whole "card__shot card__shot--whole" (cond $trimmed "card__shot card__shot--free" "card__shot")) "sizes" "(min-width: 1040px) 480px, 100vw") }}
+  {{ partial "image.html" (dict "img" $shot "dark" $shotDark "alt" "" "class" (cond $whole "card__shot card__shot--whole" (cond $trimmed "card__shot card__shot--free" "card__shot")) "sizes" "(min-width: 1100px) 480px, (min-width: 870px) calc((90vw - 132px) / 2), calc(90vw - 56px)") }}
   {{- else }}
   {{- with .Params.cover }}{{ with $.Resources.GetMatch . }}
   {{ partial "image.html" (dict "img" . "alt" "" "width" 200 "class" "card__cover" "sizes" "220px") }}
