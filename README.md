@@ -325,6 +325,8 @@ gallery:                  # a scrolling gallery, no JavaScript
   - src: shot-1.png
     dark: shot-1-dark.png # optional, shown in dark mode
     alt: "What the picture shows"
+card_image: banner.png    # optional: the card's picture, shown whole with rounded corners
+card_image_dark: banner-dark.png  # instead of cropped to 10:7; the dark variant is optional
 credit: "Optional line below the gallery, Markdown allowed."
 ---
 ```

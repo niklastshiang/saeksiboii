@@ -129,6 +129,18 @@
   object-fit: cover;
 }
 
+/* card_image: a banner kept whole, with rounded corners. */
+.card__shot--whole,
+.card__shot--free {
+  aspect-ratio: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.card__shot--whole {
+  border-radius: var(--radius-row);
+}
+
 .badge {
   display: inline-block;
   align-self: flex-start;

@@ -32,7 +32,11 @@ tags beginning with `v` are announced (`.github/workflows/announce.yml`).
   shadow. A link with `page: false` stays off the link list below the text of a
   project page (the card still uses it with `card: true`). A link can have `ref:`
   (a page of the site, resolved with Hugo's `relref`, so a missing page fails the build)
-  instead of `url:`.
+  instead of `url:`. `card_image` (and `card_image_dark`) gives the project card a
+  picture that is shown whole, with rounded corners, instead of the 10:7 crop. A
+  card shows only the links marked `card: true` when its project has any (it
+  already did for the highlighted card); a link's `ref:` works on the card too; a
+  landing hero with `trim` is cropped the same way on the card.
 
 ## Release 5 (v5.0.0, 2026-12-10)
 

@@ -8,18 +8,34 @@
   {{- $shot = $.Resources.GetMatch .src }}
   {{- with .dark }}{{ $shotDark = $.Resources.GetMatch . }}{{ end }}
 {{- end -}}
+{{- /* card_image (front matter): a picture for the card that keeps its
+       proportions (a banner), shown whole with rounded corners; card_image_dark
+       is its dark variant. It wins over the gallery and the hero picture. */ -}}
+{{- $whole := false -}}
+{{- with .Params.card_image }}
+  {{- with $.Resources.GetMatch . }}{{ $shot = . }}{{ $shotDark = false }}{{ $whole = true }}
+    {{- with $.Params.card_image_dark }}{{ $shotDark = $.Resources.GetMatch . }}{{ end }}
+  {{- else }}{{ errorf "%s: card_image %q not found in the bundle" $.File.Path . }}{{ end }}
+{{- end -}}
 {{- /* A project with landing parts shows its hero picture on the card (one
        picture, not phones), so the gallery's first slide need not repeat it. */ -}}
-{{- with .Params.landing }}{{ with .hero }}{{ with .image }}
+{{- $trimmed := false -}}
+{{- if not $whole }}{{ with .Params.landing }}{{ with .hero }}{{ with .image }}
   {{- with $.Resources.GetMatch . }}{{ $shot = . }}{{ $shotDark = false }}{{ end }}
   {{- with $.Params.landing.hero.dark }}{{ $shotDark = $.Resources.GetMatch . }}{{ end }}
-{{- end }}{{ end }}{{ end -}}
+  {{- /* hero.trim: the same crop as on the page, so the card has no empty margin. */}}
+  {{- if $.Params.landing.hero.trim }}
+    {{- $trimmed = true }}
+    {{- $shot = $shot.Crop (printf "%dx%d center" $shot.Width (int (math.Round (mul $shot.Height 0.62)))) }}
+    {{- with $shotDark }}{{ $shotDark = .Crop (printf "%dx%d center" .Width (int (math.Round (mul .Height 0.62)))) }}{{ end }}
+  {{- end }}
+{{- end }}{{ end }}{{ end }}{{ end -}}
 <article class="card{{ if $hl }} card--highlight{{ end }}{{ with partial "project-colors.html" (dict "page" .) }} {{ .class }}{{ end }}">
   {{- if $hl }}
   <p class="badge">{{ T "new_badge" }}</p>
   {{- end }}
   {{- if $shot }}
-  {{ partial "image.html" (dict "img" $shot "dark" $shotDark "alt" "" "class" "card__shot" "sizes" "(min-width: 1040px) 480px, 100vw") }}
+  {{ partial "image.html" (dict "img" $shot "dark" $shotDark "alt" "" "class" (cond $whole "card__shot card__shot--whole" (cond $trimmed "card__shot card__shot--free" "card__shot")) "sizes" "(min-width: 1040px) 480px, 100vw") }}
   {{- else }}
   {{- with .Params.cover }}{{ with $.Resources.GetMatch . }}
   {{ partial "image.html" (dict "img" . "alt" "" "width" 200 "class" "card__cover" "sizes" "220px") }}
@@ -35,14 +51,15 @@
   {{- with .Params.summary }}
   <p class="card__summary">{{ . }}</p>
   {{- end }}
-  {{- /* The highlighted card shows only the links marked card: true,
-         the others all of them. */}}
+  {{- /* The highlighted card shows only the links marked card: true, and so
+         does any card whose project has such a link; the others all of them. */}}
   {{- $links := .Params.links | default slice }}
-  {{- if $hl }}{{ $links = where $links "card" true }}{{ end }}
+  {{- $cardLinks := where $links "card" true }}
+  {{- if or $hl $cardLinks }}{{ $links = $cardLinks }}{{ end }}
   {{- with $links }}
   <ul class="buttons">
     {{- range $i, $l := . }}
-    <li><a class="button{{ if eq $i 0 }} button--primary{{ end }}" href="{{ $l.url }}">{{ $l.label }}</a></li>
+    <li><a class="button{{ if eq $i 0 }} button--primary{{ end }}" href="{{ with $l.ref }}{{ relref $ . }}{{ else }}{{ $l.url }}{{ end }}">{{ $l.label }}</a></li>
     {{- end }}
   </ul>
   {{- end }}
