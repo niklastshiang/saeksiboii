@@ -15,6 +15,25 @@ paragraph of its notes says the catcher in one or two sentences, and the README
 shows the latest release's catcher near its top, linked to the release. Only
 tags beginning with `v` are announced (`.github/workflows/announce.yml`).
 
+## Unreleased
+
+- Landing parts for project pages: an optional `landing:` map in a project's
+  front matter turns its page into a product page, like stickler.tshia.ng:
+  hero (badge, headline, lead, buttons, facts, a picture or three phones),
+  feature cards, numbered steps with pictures, big numbers, a list of needs,
+  the gallery, a centred statement and download rows, in full-width bands.
+  Built from partials (`layouts/_partials/landing/`) and one stylesheet,
+  `assets/css/landing.css`, that only a page with `landing:` loads. A project
+  without it renders byte for byte as before. The gallery code moved into the
+  partial `project-gallery.html` (same output). Unknown or missing keys stop the
+  build with a message that names the file and the key. See the README, "Landing
+  parts". The demo's Pocket Synth shows it. The hero is left-aligned (with
+  `phones` the text left and the phones right from 60rem), nothing casts a
+  shadow. A link with `page: false` stays off the link list below the text of a
+  project page (the card still uses it with `card: true`). A link can have `ref:`
+  (a page of the site, resolved with Hugo's `relref`, so a missing page fails the build)
+  instead of `url:`.
+
 ## Release 5 (v5.0.0, 2026-12-10)
 
 This was a short trial: it's flat again. The neumorphism details of Release 3

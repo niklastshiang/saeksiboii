@@ -19,6 +19,37 @@ links:
     card: true
   - label: "Quellcode"
     url: "https://github.example/saeksiboii/pocket-synth"
+landing:
+  badge: "Kostenlos · Android und iOS"
+  headline: "Vier Regler, zwei Oktaven, kein Netz."
+  lead: "Pocket Synth ist ein winziger Synthesizer fürs Handy. Spielen, aufnehmen, teilen."
+  buttons:
+    - label: "App holen"
+      url: "#get"
+    - label: "Was sie kann"
+      url: "#features"
+  facts:
+    - title: "Auf dem Handy"
+      text: "Kein Konto, kein Netz"
+    - title: "Sechzehn Schritte"
+      text: "Ein Sequencer für die Hosentasche"
+  hero:
+    image: shot-2.png
+    alt: "Der Step-Sequencer: ein Raster aus Feldern, einige leuchten lila, darunter ein Fortschrittsbalken"
+  features:
+    title: "Was sie kann"
+    items:
+      - title: "Vier Regler"
+        text: "Klang, Filter, Attack und Release: genug, um ihn zu deinem zu machen."
+      - title: "Ein Step-Sequencer"
+        text: "Sechzehn Schritte, und das Ergebnis nimmst du in eine Datei auf, die du teilen kannst."
+  get:
+    title: "Pocket Synth holen"
+    items:
+      - title: "Download"
+        text: "Die neueste Version, kostenlos."
+        label: "Herunterladen"
+        url: "https://pocket-synth.example/download"
 gallery:
   - src: shot-1.png
     alt: "Pocket Synth mit vier lila Reglern über einer kleinen Tastatur"

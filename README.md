@@ -316,6 +316,11 @@ links:
   - label: "Download"
     url: "https://example.org/download"
     card: true            # also a button on the card
+    page: false           # optional: not in the link list below the text (a landing
+                          # page offers it in its own parts); the card keeps it
+  - label: "How it came about"
+    ref: "/blog/how-it-came-about"   # instead of url: a page of the site (Hugo's relref,
+                                     # the build fails if it is missing); no outside arrow
 gallery:                  # a scrolling gallery, no JavaScript
   - src: shot-1.png
     dark: shot-1-dark.png # optional, shown in dark mode
@@ -325,6 +330,81 @@ credit: "Optional line below the gallery, Markdown allowed."
 ```
 
 Run `hugo new projects/<name>/index.md` to start from the archetype.
+
+#### Landing parts (`landing:`)
+
+A project can turn its page into a product page. Add an optional `landing:` map to its front
+matter; every key in it is optional, and a project without it renders as before. The page then
+shows, in this order: the hero, features, steps, results, needs, the gallery, the statement and
+the download rows, in full-width bands that take turns between the page's colour and a tint; then
+the Markdown text, the project's `links`, and the other projects. The colours of `colors:` apply
+by themselves. The words come from the front matter, so each language file has its own.
+
+```yaml
+landing:
+  badge: "Android · Free"           # a pill above the headline
+  headline: "Lyrics synced. Tags done."   # the page's h1; the title stays visible beside the icon
+  lead: "One or two sentences."
+  buttons:                          # the first is filled, the others outlined
+    - label: "Get it"
+      url: "#get"                   # an anchor, or any URL
+  facts:                            # short cards under the buttons
+    - title: "On your phone"
+      text: "No account"
+  hero:                             # either one picture ...
+    image: showcase.png
+    dark: showcase-dark.png         # optional, shown in dark mode
+    alt: "What the picture shows"
+    trim: true                      # optional: crop to the middle 62 % in height (a staged picture
+                                    # with a wide transparent margin above and below)
+    # ... or three phone screenshots in CSS-drawn frames (left, middle, right):
+    # phones:
+    #   - {src: a.png, alt: "..."}
+    #   - {src: b.png, alt: "..."}   # in front and larger
+    #   - {src: c.png, alt: "..."}
+  features:                         # cards; id "features"
+    title: "What it does"
+    intro: "Optional."
+    items:
+      - title: "Lyrics"
+        text: "..."
+        details:                    # optional label and value lines inside the card
+          - {label: "Time", value: "about 15 seconds"}
+  steps:                            # numbered, text beside its picture; id "how"
+    title: "How it works"
+    intro: "Optional."
+    items:
+      - title: "Open a song"
+        text: "..."
+        image: step-1.png           # optional; with alt (required then) and dark
+        alt: "..."
+  results:                          # big numbers; id "results"
+    title: "How well does it work?"
+    items:
+      - {value: "78 %", label: "Optional", text: "of the lines were right."}
+  needs:                            # label and value rows; id "needs"
+    title: "What it needs"
+    items:
+      - {label: "Phone", value: "Android 16 or newer"}
+  statement:                        # centred; id "privacy"
+    title: "Your songs never leave your phone."
+    text: "..."
+    link: {label: "The privacy statement", url: "https://..."}   # optional
+  get:                              # download rows, the first filled with the accent; id "get"
+    title: "Get the app"
+    intro: "Optional."
+    items:
+      - {title: "GitHub", text: "Optional.", label: "Download", url: "https://..."}
+```
+
+`features`, `steps`, `results`, `needs` and `get` need a `title` and `items`; `intro` is
+optional everywhere. The gallery (`gallery:`) takes its place before the statement; do not
+repeat its first picture in the hero. A step picture that is taller than wide gets a phone frame,
+a wider one a plain edge. Pictures come from the project's bundle and need an `alt`. A key the
+theme does not know, a missing required key, a picture that is not in the bundle, or a number of
+phones other than three stops the build with a message naming the file and the key. The CSS is
+`assets/css/landing.css`; it is only part of the stylesheet of a page that has `landing:`.
+The demo's Pocket Synth shows a small one.
 
 ### Blog posts (`content/blog/<name>/index.md`)
 
