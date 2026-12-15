@@ -1,0 +1,18 @@
+name: Question, idea or thanks
+description: Something is unclear, you have an idea, or you want to show your site.
+labels: [question]
+body:
+  - type: textarea
+    attributes:
+      label: What is it about?
+      description: A question, an idea or a thank-you. English or German, as long or short as you like.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Your site or repository
+      description: Optional. A link helps when the question is about your own site.
+  - type: input
+    attributes:
+      label: Hugo version and theme release
+      description: Optional, for example the output of `hugo version` and "Release 5".

@@ -395,6 +395,9 @@ on every push and pull request; on `main` it then uploads the demo to its web se
 Dependabot keeps the actions and pa11y current. Changes are listed in
 [`CHANGELOG.md`](CHANGELOG.md).
 
+Questions, ideas and thanks are welcome as an
+[issue](https://github.com/niklastshiang/saeksiboii/issues/new/choose), in English or German.
+
 ---
 
 ## `> ORIGIN`
