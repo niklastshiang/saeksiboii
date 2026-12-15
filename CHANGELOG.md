@@ -29,7 +29,7 @@ Without one, `github.com/niklastshiang/saeksiboii` works for every release
   browser tab and in search results. Without it the title is the site's
   `title`, as before; the name on the photo is always `title`. The demo uses
   it to say that it is a Hugo theme, and its start page links to the
-  installation.
+  installation and to tshia.ng, a real site with the theme.
 - The README shows how to use the theme as a Hugo module.
 - Issues have a form for questions, ideas and thanks.
 

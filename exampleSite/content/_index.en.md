@@ -17,5 +17,8 @@ things I learn along the way.
 This is the demo of **säksiboii**, a Hugo theme for a personal site with
 projects and a blog. No JavaScript, no cookies, no tracking.
 
+See it in real use on [tshia.ng](https://tshia.ng/en/), the site it was
+built for.
+
 **Want this for your own site?**
 [Install the theme](https://github.com/niklastshiang/saeksiboii#-install), it is free.
