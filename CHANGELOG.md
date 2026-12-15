@@ -23,6 +23,16 @@ would need a new path here, in every site and in the list of themes.gohugo.io.
 Without one, `github.com/niklastshiang/saeksiboii` works for every release
 (tried on 2026-12-15 with Hugo 0.170.1 and Go 1.27.5).
 
+## Not released yet
+
+- New key `params.home_title`: a longer title for the start page, in the
+  browser tab and in search results. Without it the title is the site's
+  `title`, as before; the name on the photo is always `title`. The demo uses
+  it to say that it is a Hugo theme, and its start page links to the
+  installation.
+- The README shows how to use the theme as a Hugo module.
+- Issues have a form for questions, ideas and thanks.
+
 ## Release 5 (v5.0.0, 2026-12-10)
 
 This was a short trial: it's flat again. The neumorphism details of Release 3

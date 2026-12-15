@@ -19,12 +19,14 @@ enableRobotsTXT = true
     locale = "en-US"
     label = "English"
     [languages.en.params]
+      home_title = "säksiboii: a Hugo theme for a personal site (demo)"
       description = "Mister Säksiboii makes small apps and writes books. This is the demo of the Hugo theme säksiboii."
   [languages.de]
     weight = 2
     locale = "de-DE"
     label = "Deutsch"
     [languages.de.params]
+      home_title = "säksiboii: ein Hugo-Theme für eine persönliche Seite (Demo)"
       description = "Mister Säksiboii baut kleine Apps und schreibt Bücher. Das ist die Demo des Hugo-Themes säksiboii."
 
 [params]

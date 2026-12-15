@@ -178,6 +178,7 @@ enableRobotsTXT = true
 [params]
   author = "Mister Säksiboii"
   description = "One sentence about you, for search engines and link previews."
+  home_title = "Mister Säksiboii: apps and books"  # optional: the start page's title in the tab and in search results
   now = "/now"              # a page linked as "Now" from the start page; leave out for none
 
   # Profiles in the footer and in the JSON-LD (sameAs), in this order.
