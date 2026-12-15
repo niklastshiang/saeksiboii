@@ -1,0 +1,7 @@
+{{- /* The heading and the intro of a landing section. Params (dict): id, data (title, intro). */ -}}
+<div class="landing-head">
+  <h2 id="{{ .id }}-title">{{ .data.title }}</h2>
+  {{- with .data.intro }}
+  <p>{{ . }}</p>
+  {{- end }}
+</div>

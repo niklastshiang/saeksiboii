@@ -1,0 +1,18 @@
+{{- /*
+  One picture of a landing part, from the project's bundle. Params (dict):
+  page, src, dark (optional), alt, sizes, class (optional), priority
+  (optional), trim (optional: crop to the middle 62 % of the height, for a
+  staged picture with a wide transparent margin above and below). A picture that is not in the bundle stops the build.
+*/ -}}
+{{- $page := .page -}}
+{{- $img := $page.Resources.GetMatch .src -}}
+{{- if not $img }}{{ errorf "%s: landing picture %q not found in the bundle" $page.File.Path .src }}{{ end -}}
+{{- $dark := false -}}
+{{- with .dark }}{{ $dark = $page.Resources.GetMatch . }}{{ if not $dark }}{{ errorf "%s: landing picture %q not found in the bundle" $page.File.Path . }}{{ end }}{{ end -}}
+{{- /* A real crop, not a negative margin: a picture laid over the text above
+       it would make axe unable to measure that text's contrast. */ -}}
+{{- if .trim }}
+  {{- $img = $img.Crop (printf "%dx%d center" $img.Width (int (math.Round (mul $img.Height 0.62)))) -}}
+  {{- with $dark }}{{ $dark = .Crop (printf "%dx%d center" .Width (int (math.Round (mul .Height 0.62)))) }}{{ end -}}
+{{- end -}}
+{{- partial "image.html" (dict "img" $img "dark" $dark "alt" .alt "sizes" .sizes "class" .class "priority" (.priority | default false)) -}}

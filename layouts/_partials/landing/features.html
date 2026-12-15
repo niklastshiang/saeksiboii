@@ -1,0 +1,25 @@
+{{- /* Cards: what the project does. Params (dict): page, data, tint. */ -}}
+{{- $page := .page -}}
+{{- partial "landing/check.html" (dict "page" $page "where" "features" "data" .data "allowed" (slice "title" "intro" "items") "required" (slice "title" "items")) -}}
+{{- partial "landing/check.html" (dict "page" $page "where" "features.items" "data" .data.items "list" true "allowed" (slice "title" "text" "details") "required" (slice "title" "text")) -}}
+<section id="features" class="landing-band{{ if .tint }} landing-band--tint{{ end }}" aria-labelledby="features-title">
+  <div class="landing__wrap">
+    {{ partial "landing/head.html" (dict "id" "features" "data" .data) }}
+    <ul class="landing-features">
+      {{- range .data.items }}
+      <li class="landing-feature">
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+        {{- with .details }}
+        {{- partial "landing/check.html" (dict "page" $page "where" "features.items.details" "data" . "list" true "allowed" (slice "label" "value") "required" (slice "label" "value")) }}
+        <dl class="landing-pairs">
+          {{- range . }}
+          <div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>
+          {{- end }}
+        </dl>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,20 @@
+{{- /* Big numbers: how well it works. Params (dict): page, data, tint. */ -}}
+{{- $page := .page -}}
+{{- partial "landing/check.html" (dict "page" $page "where" "results" "data" .data "allowed" (slice "title" "intro" "items") "required" (slice "title" "items")) -}}
+{{- partial "landing/check.html" (dict "page" $page "where" "results.items" "data" .data.items "list" true "allowed" (slice "value" "label" "text") "required" (slice "value" "text")) -}}
+<section id="results" class="landing-band{{ if .tint }} landing-band--tint{{ end }}" aria-labelledby="results-title">
+  <div class="landing__wrap">
+    {{ partial "landing/head.html" (dict "id" "results" "data" .data) }}
+    <ul class="landing-results">
+      {{- range .data.items }}
+      <li class="landing-result">
+        {{- with .label }}
+        <h3>{{ . }}</h3>
+        {{- end }}
+        <p class="landing-result__value">{{ .value }}</p>
+        <p class="landing-result__text">{{ .text }}</p>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>

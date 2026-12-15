@@ -1,0 +1,13 @@
+{{- /* One sentence, centred: the privacy statement. Params (dict): page, data, tint. */ -}}
+{{- $page := .page -}}
+{{- partial "landing/check.html" (dict "page" $page "where" "statement" "data" .data "allowed" (slice "title" "text" "link") "required" (slice "title" "text")) -}}
+{{- with .data.link }}{{ partial "landing/check.html" (dict "page" $page "where" "statement.link" "data" . "allowed" (slice "label" "url") "required" (slice "label" "url")) }}{{ end -}}
+<section id="privacy" class="landing-band landing-statement{{ if .tint }} landing-band--tint{{ end }}" aria-labelledby="privacy-title">
+  <div class="landing__wrap">
+    <h2 id="privacy-title">{{ .data.title }}</h2>
+    <p>{{ .data.text }}</p>
+    {{- with .data.link }}
+    <a class="button" href="{{ .url }}">{{ .label }}</a>
+    {{- end }}
+  </div>
+</section>

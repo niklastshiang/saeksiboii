@@ -1,0 +1,14 @@
+{{- /* What it needs: a list of labels and values. Params (dict): page, data, tint. */ -}}
+{{- $page := .page -}}
+{{- partial "landing/check.html" (dict "page" $page "where" "needs" "data" .data "allowed" (slice "title" "intro" "items") "required" (slice "title" "items")) -}}
+{{- partial "landing/check.html" (dict "page" $page "where" "needs.items" "data" .data.items "list" true "allowed" (slice "label" "value") "required" (slice "label" "value")) -}}
+<section id="needs" class="landing-band{{ if .tint }} landing-band--tint{{ end }}" aria-labelledby="needs-title">
+  <div class="landing__wrap">
+    {{ partial "landing/head.html" (dict "id" "needs" "data" .data) }}
+    <dl class="landing-needs">
+      {{- range .data.items }}
+      <div class="landing-need"><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>
+      {{- end }}
+    </dl>
+  </div>
+</section>

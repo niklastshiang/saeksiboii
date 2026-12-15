@@ -1,0 +1,27 @@
+{{- /*
+  Checks one map, or a list of maps, of a project's `landing:` front matter,
+  and stops the build with a clear message on anything unknown or missing.
+  Params (dict):
+    page      the project page (for the file name in the message)
+    where     the key's name, for the message (for example "steps.items")
+    data      the map, or with list: true a non-empty list of maps
+    list      true when data is a list
+    allowed   every key the map may have
+    required  the keys it must have, not empty
+*/ -}}
+{{- $where := printf "%s: landing%s" .page.File.Path (cond (eq .where "") "" (printf ".%s" .where)) -}}
+{{- $maps := slice .data -}}
+{{- if .list -}}
+  {{- if not (and (reflect.IsSlice .data) .data) }}{{ errorf "%s must be a list with at least one entry" $where }}{{ end -}}
+  {{- $maps = .data -}}
+{{- end -}}
+{{- range $maps -}}
+  {{- if not (reflect.IsMap .) }}{{ errorf "%s must be a map (key: value), not %v" $where . }}{{ end -}}
+  {{- $m := . -}}
+  {{- range $k, $_ := $m -}}
+    {{- if not (in $.allowed $k) }}{{ errorf "%s: unknown key %q (allowed: %s)" $where $k (delimit $.allowed ", ") }}{{ end -}}
+  {{- end -}}
+  {{- range $.required -}}
+    {{- if not (index $m .) }}{{ errorf "%s: the key %q is missing or empty" $where . }}{{ end -}}
+  {{- end -}}
+{{- end -}}

@@ -1,0 +1,27 @@
+{{- /*
+  The landing parts of a project page, from `landing:` in its front matter
+  (see the theme's README). Every part is optional. Order: hero, features,
+  steps, results, needs, gallery, statement, get. The sections after the
+  hero take turns between the page's colour and a tinted band. Input: the page.
+*/ -}}
+{{- $page := . -}}
+{{- $l := .Params.landing -}}
+{{- partial "landing/check.html" (dict "page" $page "where" "" "data" $l "allowed" (slice "badge" "headline" "lead" "buttons" "facts" "hero" "features" "steps" "results" "needs" "statement" "get") "required" slice) -}}
+<div class="landing">
+  {{ partial "landing/hero.html" (dict "page" $page "l" $l) }}
+  {{- $n := 0 }}
+  {{- with $l.features }}{{ partial "landing/features.html" (dict "page" $page "data" . "tint" (eq (mod $n 2) 1)) }}{{ $n = add $n 1 }}{{ end }}
+  {{- with $l.steps }}{{ partial "landing/steps.html" (dict "page" $page "data" . "tint" (eq (mod $n 2) 1)) }}{{ $n = add $n 1 }}{{ end }}
+  {{- with $l.results }}{{ partial "landing/results.html" (dict "page" $page "data" . "tint" (eq (mod $n 2) 1)) }}{{ $n = add $n 1 }}{{ end }}
+  {{- with $l.needs }}{{ partial "landing/needs.html" (dict "page" $page "data" . "tint" (eq (mod $n 2) 1)) }}{{ $n = add $n 1 }}{{ end }}
+  {{- with $page.Params.gallery }}
+  <div class="landing-band landing-band--gallery{{ if eq (mod $n 2) 1 }} landing-band--tint{{ end }}">
+    <div class="landing__wrap">
+      {{ partial "project-gallery.html" $page }}
+    </div>
+  </div>
+  {{- $n = add $n 1 }}
+  {{- end }}
+  {{- with $l.statement }}{{ partial "landing/statement.html" (dict "page" $page "data" . "tint" (eq (mod $n 2) 1)) }}{{ $n = add $n 1 }}{{ end }}
+  {{- with $l.get }}{{ partial "landing/get.html" (dict "page" $page "data" . "tint" (eq (mod $n 2) 1)) }}{{ $n = add $n 1 }}{{ end }}
+</div>

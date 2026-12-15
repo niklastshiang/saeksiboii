@@ -1,0 +1,22 @@
+{{- /* Download rows; the first is filled with the accent. Params (dict): page, data, tint. */ -}}
+{{- $page := .page -}}
+{{- partial "landing/check.html" (dict "page" $page "where" "get" "data" .data "allowed" (slice "title" "intro" "items") "required" (slice "title" "items")) -}}
+{{- partial "landing/check.html" (dict "page" $page "where" "get.items" "data" .data.items "list" true "allowed" (slice "title" "text" "label" "url") "required" (slice "title" "label" "url")) -}}
+<section id="get" class="landing-band{{ if .tint }} landing-band--tint{{ end }}" aria-labelledby="get-title">
+  <div class="landing__wrap">
+    {{ partial "landing/head.html" (dict "id" "get" "data" .data) }}
+    <ul class="landing-get">
+      {{- range $i, $r := .data.items }}
+      <li class="landing-get__row{{ if eq $i 0 }} landing-get__row--first{{ end }}">
+        <div class="landing-get__what">
+          <h3>{{ $r.title }}</h3>
+          {{- with $r.text }}
+          <p>{{ . }}</p>
+          {{- end }}
+        </div>
+        <a class="button button--primary" href="{{ $r.url }}">{{ $r.label }}</a>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>

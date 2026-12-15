@@ -1,0 +1,587 @@
+/* The landing parts of a project page (front matter `landing:`): hero, features,
+   steps, results, needs, statement and downloads. Only loaded on a page that
+   has them. Everything is made of the theme's tokens, so the colours of a
+   project (`colors:`) work by themselves: --orange is the surface, --on-orange
+   the text on it, --accent the accent as text. */
+
+/* The page is wider than a column: the bands run the full width, each
+   section keeps its content in .landing__wrap, as the header does. */
+.has-landing main {
+  max-width: none;
+  padding: 0 0 56px;
+}
+
+.has-landing main > .landing,
+.has-landing main > article {
+  margin-top: 0;
+}
+
+.has-landing main > article,
+.has-landing main > .more-projects {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.has-landing main > article {
+  padding-block: clamp(3rem, 7vw, 5rem) 0;
+}
+
+.landing {
+  /* The tint of the bands in between: the card colour, and the cards inside
+     them take the page's colour. */
+  --band: var(--card);
+}
+
+.landing__wrap {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.landing-band {
+  padding-block: clamp(3.25rem, 8vw, 6rem);
+}
+
+.landing-band--tint {
+  --card: var(--bg);
+  background: var(--band);
+}
+
+.landing-band > .landing__wrap {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.landing-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 42rem;
+}
+
+.landing h2 {
+  margin-top: 0;
+  font-size: clamp(1.5rem, 3.6vw, 2.5rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.landing h3 {
+  margin-top: 0;
+  font-size: 1.1875rem;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+
+.landing-head p {
+  color: var(--muted);
+}
+
+/* Links and buttons in the parts are at least 44 px tall (the theme's
+   buttons are taller). Not a flex box: the arrow after a link that leaves
+   the site is an empty inline box and would collapse in one. */
+.landing .button {
+  min-height: 2.75rem;
+  text-align: center;
+}
+
+/* ---- Hero ---- */
+
+.landing-hero {
+  padding-block: clamp(1.5rem, 5vw, 3.5rem) clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.landing-hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  justify-items: start;
+}
+
+.landing-hero__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.landing-hero__brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.875rem;
+}
+
+.landing-hero__icon {
+  width: 3rem;
+  height: 3rem;
+}
+
+.landing-hero__name {
+  font-family: var(--font);
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.04em;
+}
+
+.landing-badge {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--orange);
+  color: var(--on-orange);
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+}
+
+.landing-hero h1 {
+  max-width: 18em;
+  font-size: clamp(1.75rem, 5.2vw, 3.25rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.landing-lead {
+  max-width: 34em;
+  color: var(--muted);
+  font-size: clamp(1.125rem, 2vw, 1.3125rem);
+  text-wrap: pretty;
+}
+
+.landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.landing-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.75rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.landing-facts li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem;
+  border-radius: var(--radius-row);
+  background: var(--card);
+}
+
+.landing-facts strong {
+  font-weight: 700;
+}
+
+.landing-facts span {
+  color: var(--muted);
+}
+
+.landing-shot {
+  width: 100%;
+}
+
+/* Three phones, drawn with CSS: the middle one in front and larger, the
+   outer two a little lower and behind it. The frame scales with the width. */
+.landing-phones {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 34rem;
+}
+
+/* From 60rem the text stands on the left, the phones on the right, the
+   facts in one row under both. */
+@media (min-width: 60rem) {
+  .landing-hero--phones .landing-hero__inner {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    grid-template-areas:
+      "text phones"
+      "facts facts";
+    column-gap: 3rem;
+    align-items: center;
+  }
+
+  .landing-hero--phones .landing-hero__text {
+    grid-area: text;
+  }
+
+  .landing-hero--phones .landing-phones {
+    grid-area: phones;
+    max-width: none;
+  }
+
+  .landing-hero--phones .landing-facts {
+    grid-area: facts;
+  }
+
+  .landing-hero--phones h1 {
+    font-size: clamp(1.75rem, 2.9vw, 2.35rem);
+    text-wrap: balance;
+  }
+}
+
+.landing-phone {
+  --r: clamp(14px, 3.4vw, 34px);
+  --b: clamp(3px, 0.8vw, 7px);
+  position: relative;
+  box-sizing: border-box;
+  border: var(--b) solid #0e0e12;
+  border-radius: var(--r);
+  background: #0e0e12;
+  overflow: hidden;
+}
+
+.landing-phone img {
+  width: 100%;
+  border-radius: calc(var(--r) - var(--b));
+}
+
+.landing-phones .landing-phone {
+  flex: 0 0 auto;
+  width: 29%;
+  margin-top: clamp(1.5rem, 6vw, 4rem);
+}
+
+.landing-phones .landing-phone--main {
+  z-index: 2;
+  width: 37%;
+  margin-top: 0;
+}
+
+.landing-phones .landing-phone--left {
+  margin-right: -4%;
+}
+
+.landing-phones .landing-phone--right {
+  margin-left: -4%;
+}
+
+/* ---- Features ---- */
+
+.landing-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.landing-feature {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.75rem;
+  border-radius: var(--radius-row);
+  background: var(--card);
+}
+
+.landing-feature::before {
+  content: "";
+  width: 2.5rem;
+  height: 0.375rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+}
+
+.landing-feature h3 {
+  font-size: 1.3125rem;
+}
+
+.landing-feature > p {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.landing-pairs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: auto 0 0;
+  padding-top: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.landing-pairs > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.landing-pairs dt {
+  font-weight: 700;
+}
+
+.landing-pairs dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ---- Steps ---- */
+
+.landing-steps {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.landing-step {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: 1.5rem 3rem;
+}
+
+.landing-step--text {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.landing-step:nth-child(even) .landing-step__picture {
+  order: -1;
+}
+
+.landing-step__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 28rem;
+}
+
+.landing-step__text p {
+  color: var(--muted);
+}
+
+.landing-step__number {
+  color: var(--accent);
+  font-family: var(--font);
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.landing-step__picture {
+  display: flex;
+  justify-content: center;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: var(--radius-card);
+  background: var(--card);
+}
+
+/* A phone in a step comes up from the bottom edge of its panel, cut off
+   there, so the panel stays low. */
+.landing-step__picture--phone {
+  align-items: flex-start;
+  max-height: 24rem;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+.landing-step__picture--phone .landing-phone {
+  --r: 28px;
+  --b: 6px;
+  width: min(100%, 14rem);
+  border-bottom: 0;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.landing-step__picture--window img {
+  border-radius: 14px;
+}
+
+@media (max-width: 47.99rem) {
+  .landing-step {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .landing-step:nth-child(even) .landing-step__picture {
+    order: 0;
+  }
+}
+
+/* ---- Results ---- */
+
+.landing-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.landing-result {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.75rem;
+  border-radius: var(--radius-row);
+  background: var(--card);
+}
+
+.landing-result__value {
+  color: var(--accent);
+  font-family: var(--font);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.landing-result__text {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+/* ---- Needs ---- */
+
+.landing-needs {
+  margin: 0;
+  padding: 0.5rem 1.75rem;
+  border-radius: var(--radius-row);
+  background: var(--card);
+}
+
+.landing-need {
+  display: grid;
+  grid-template-columns: minmax(7rem, 14rem) minmax(0, 1fr);
+  gap: 0.25rem 2rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+  line-height: 1.5;
+}
+
+.landing-need:first-child {
+  border-top: 0;
+}
+
+.landing-need dt {
+  font-family: var(--font);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.landing-need dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+@media (max-width: 36rem) {
+  .landing-need {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- Gallery ---- */
+
+.landing .project__gallery {
+  max-width: none;
+  margin-top: 0;
+}
+
+/* ---- Statement ---- */
+
+.landing-statement > .landing__wrap {
+  align-items: center;
+  text-align: center;
+}
+
+.landing-statement h2 {
+  max-width: 22em;
+  font-size: clamp(1.75rem, 4.4vw, 3rem);
+}
+
+.landing-statement p {
+  max-width: 38rem;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+/* ---- Downloads ---- */
+
+.landing-get {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.landing-get__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-row);
+  background: var(--card);
+}
+
+.landing-get__what {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.landing-get__what p {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* The first row is filled with the accent, its button inverted. */
+.landing-get__row--first {
+  background: var(--orange);
+  color: var(--on-orange);
+}
+
+.landing-get__row--first p {
+  color: inherit;
+}
+
+.landing-get__row--first .button,
+.landing-get__row--first .button:hover {
+  background: var(--on-orange);
+  color: var(--orange);
+}
+
+.landing-get__row--first :focus-visible {
+  outline-color: var(--on-orange);
+}
+
+@media (max-width: 40rem) {
+  .landing-get__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .landing-get__row .button {
+    justify-self: start;
+  }
+}
+
+@media print {
+  .landing-band--tint {
+    background: none;
+  }
+}

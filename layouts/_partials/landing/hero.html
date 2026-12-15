@@ -1,0 +1,62 @@
+{{- /* The first screen of a project page: name, badge, headline (the h1), lead,
+       buttons, facts and the picture. Params (dict): page, l (the landing map). */ -}}
+{{- $page := .page -}}
+{{- $l := .l -}}
+{{- $hero := $l.hero -}}
+<section class="landing-hero{{ if and $hero $hero.phones }} landing-hero--phones{{ end }}" aria-labelledby="landing-title">
+  <div class="landing__wrap landing-hero__inner">
+    <div class="landing-hero__text">
+    <div class="landing-hero__brand">
+      {{- with $page.Params.cover }}{{ with $page.Resources.GetMatch . }}
+      {{ partial "image.html" (dict "img" . "alt" "" "width" 48 "class" "landing-hero__icon" "sizes" "48px" "priority" true) }}
+      {{- end }}{{ end }}
+      <span class="landing-hero__name">{{ $page.Title }}</span>
+      {{ partial "project-meta.html" $page }}
+    </div>
+    {{- with $l.badge }}
+    <p class="landing-badge">{{ . }}</p>
+    {{- end }}
+    <h1 id="landing-title">{{ $l.headline | default $page.Title }}</h1>
+    {{- with $l.lead }}
+    <p class="landing-lead">{{ . }}</p>
+    {{- end }}
+    {{- with $l.buttons }}
+    {{- partial "landing/check.html" (dict "page" $page "where" "buttons" "data" . "list" true "allowed" (slice "label" "url") "required" (slice "label" "url")) }}
+    <div class="landing-actions">
+      {{- range $i, $b := . }}
+      <a class="button{{ if eq $i 0 }} button--primary{{ end }}" href="{{ $b.url }}">{{ $b.label }}</a>
+      {{- end }}
+    </div>
+    {{- end }}
+    </div>
+    {{- with $l.facts }}
+    {{- partial "landing/check.html" (dict "page" $page "where" "facts" "data" . "list" true "allowed" (slice "title" "text") "required" (slice "title" "text")) }}
+    <ul class="landing-facts">
+      {{- range . }}
+      <li><strong>{{ .title }}</strong><span>{{ .text }}</span></li>
+      {{- end }}
+    </ul>
+    {{- end }}
+    {{- with $hero }}
+    {{- partial "landing/check.html" (dict "page" $page "where" "hero" "data" . "allowed" (slice "image" "dark" "alt" "phones" "trim") "required" slice) }}
+    {{- if .phones }}
+      {{- if or .image .dark .alt }}{{ errorf "%s: landing.hero takes either phones or image, not both" $page.File.Path }}{{ end }}
+      {{- partial "landing/check.html" (dict "page" $page "where" "hero.phones" "data" .phones "list" true "allowed" (slice "src" "dark" "alt") "required" (slice "src" "alt")) }}
+      {{- if ne (len .phones) 3 }}{{ errorf "%s: landing.hero.phones needs exactly three pictures (left, middle, right), not %d" $page.File.Path (len .phones) }}{{ end }}
+    <div class="landing-phones">
+      {{- $kinds := slice "left" "main" "right" }}
+      {{- range $i, $p := .phones }}
+      <div class="landing-phone landing-phone--{{ index $kinds $i }}">
+        {{ partial "landing/picture.html" (dict "page" $page "src" $p.src "dark" $p.dark "alt" $p.alt "sizes" "(min-width: 48rem) 16rem, 40vw" "priority" true) }}
+      </div>
+      {{- end }}
+    </div>
+    {{- else }}
+      {{- partial "landing/check.html" (dict "page" $page "where" "hero" "data" . "allowed" (slice "image" "dark" "alt" "phones" "trim") "required" (slice "image" "alt")) }}
+    <div class="landing-shot">
+      {{ partial "landing/picture.html" (dict "page" $page "src" .image "dark" .dark "alt" .alt "trim" .trim "sizes" "(min-width: 64rem) 60rem, 100vw" "priority" true) }}
+    </div>
+    {{- end }}
+    {{- end }}
+  </div>
+</section>

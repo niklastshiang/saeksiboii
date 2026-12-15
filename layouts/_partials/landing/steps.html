@@ -1,0 +1,35 @@
+{{- /* Numbered steps, the text beside its picture. Params (dict): page, data, tint. */ -}}
+{{- $page := .page -}}
+{{- partial "landing/check.html" (dict "page" $page "where" "steps" "data" .data "allowed" (slice "title" "intro" "items") "required" (slice "title" "items")) -}}
+{{- partial "landing/check.html" (dict "page" $page "where" "steps.items" "data" .data.items "list" true "allowed" (slice "title" "text" "image" "dark" "alt") "required" (slice "title" "text")) -}}
+<section id="how" class="landing-band{{ if .tint }} landing-band--tint{{ end }}" aria-labelledby="how-title">
+  <div class="landing__wrap">
+    {{ partial "landing/head.html" (dict "id" "how" "data" .data) }}
+    <ol class="landing-steps">
+      {{- range $i, $s := .data.items }}
+      {{- $img := false }}
+      {{- if $s.image }}
+        {{- if not $s.alt }}{{ errorf "%s: landing.steps.items: step %d has an image but no alt text" $page.File.Path (add $i 1) }}{{ end }}
+        {{- $img = $page.Resources.GetMatch $s.image }}
+        {{- if not $img }}{{ errorf "%s: landing picture %q not found in the bundle" $page.File.Path $s.image }}{{ end }}
+      {{- end }}
+      <li class="landing-step{{ if not $img }} landing-step--text{{ end }}">
+        <div class="landing-step__text">
+          <span class="landing-step__number" aria-hidden="true">{{ add $i 1 }}</span>
+          <h3>{{ $s.title }}</h3>
+          <p>{{ $s.text }}</p>
+        </div>
+        {{- if $img }}
+        {{- /* A portrait picture (a phone) gets a phone frame, a landscape one (a window) a plain edge. */}}
+        {{- $portrait := and (ne $img.MediaType.SubType "svg") (gt $img.Height $img.Width) }}
+        <div class="landing-step__picture landing-step__picture--{{ cond $portrait "phone" "window" }}">
+          {{- if $portrait }}<div class="landing-phone landing-phone--step">{{ end }}
+          {{ partial "landing/picture.html" (dict "page" $page "src" $s.image "dark" $s.dark "alt" $s.alt "sizes" (cond $portrait "16rem" "(min-width: 48rem) 34rem, 100vw")) }}
+          {{- if $portrait }}</div>{{ end }}
+        </div>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ol>
+  </div>
+</section>
