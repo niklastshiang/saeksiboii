@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <strong>Latest:</strong> <a href="https://github.com/niklastshiang/saeksiboii/releases/tag/v5.0.0">Release 5: This was a short trial: it's flat again</a>
+  <strong>Latest:</strong> <a href="https://github.com/niklastshiang/saeksiboii/releases/tag/v6.0.0">Release 6: Your projects get a shop window</a>
 </p>
 
 <p align="center"><sub>Badges: <a href="scripts/badges">scripts/badges</a>, rendered with <a href="https://shieldcn.dev">shieldcn</a>.</sub></p>

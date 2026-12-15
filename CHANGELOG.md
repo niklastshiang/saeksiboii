@@ -23,38 +23,29 @@ would need a new path here, in every site and in the list of themes.gohugo.io.
 Without one, `github.com/niklastshiang/saeksiboii` works for every release
 (tried on 2026-12-15 with Hugo 0.170.1 and Go 1.27.5).
 
-## Not released yet
+## Release 6 (v6.0.0, 2026-12-15)
 
-- New key `params.home_title`: a longer title for the start page, in the
-  browser tab and in search results. Without it the title is the site's
-  `title`, as before; the name on the photo is always `title`. The demo uses
-  it to say that it is a Hugo theme, and its start page links to the
-  installation and to tshia.ng, a real site with the theme.
-- The README shows how to use the theme as a Hugo module.
-- Issues have a form for questions, ideas and thanks.
+Your projects get a shop window. Give a project a `landing:` block, and its
+page becomes a product page: a big opening, steps with pictures, numbers and
+downloads, still without a line of JavaScript.
 
-## Unreleased
-
-- Landing parts for project pages: an optional `landing:` map in a project's
-  front matter turns its page into a product page, like stickler.tshia.ng:
-  hero (badge, headline, lead, buttons, facts, a picture or three phones),
-  feature cards, numbered steps with pictures, big numbers, a list of needs,
-  the gallery, a centred statement and download rows, in full-width bands.
-  Built from partials (`layouts/_partials/landing/`) and one stylesheet,
-  `assets/css/landing.css`, that only a page with `landing:` loads. A project
-  without it renders byte for byte as before. The gallery code moved into the
-  partial `project-gallery.html` (same output). Unknown or missing keys stop the
-  build with a message that names the file and the key. See the README, "Landing
-  parts". The demo's Pocket Synth shows it. The hero is left-aligned (with
-  `phones` the text left and the phones right from 60rem), nothing casts a
-  shadow. A link with `page: false` stays off the link list below the text of a
-  project page (the card still uses it with `card: true`). A link can have `ref:`
-  (a page of the site, resolved with Hugo's `relref`, so a missing page fails the build)
-  instead of `url:`. `card_image` (and `card_image_dark`) gives the project card a
-  picture that is shown whole, with rounded corners, instead of the 10:7 crop. A
-  card shows only the links marked `card: true` when its project has any (it
-  already did for the highlighted card); a link's `ref:` works on the card too; a
-  landing hero with `trim` is cropped the same way on the card.
+- Landing parts for project pages, all optional: an opening with a badge, a
+  headline, buttons and either one picture or three phones; feature cards;
+  numbered steps; big numbers; what it needs; a centred statement; download
+  rows. They use the project's own `colors:`. A typing error or a missing
+  picture stops the build with a message that names the file and the key. See
+  the README, "Landing parts"; the demo's Pocket Synth shows them.
+- `card_image` (and `card_image_dark`): a picture for the project card that is
+  shown whole instead of cropped to 10:7.
+- Links of a project: `ref:` points to a page of the site and fails the build
+  when it is missing; `page: false` leaves a link off the project page.
+- `params.home_title`: a longer title for the start page, in the browser tab
+  and in search results. Without it the title is the site's `title`.
+- The README shows how to use the theme as a Hugo module, and there is a form
+  for questions, ideas and thanks.
+- **When you update:** a card now shows only the links marked `card: true` as
+  soon as its project has one; until now only the highlighted card did. A
+  project without `landing:` keeps its page as it was.
 
 ## Release 5 (v5.0.0, 2026-12-10)
 
