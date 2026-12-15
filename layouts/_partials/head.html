@@ -1,4 +1,6 @@
-{{- $title := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) -}}
+{{- /* params.home_title: a longer title for the start page, in the browser tab
+       and in search results; the name on the photo stays site.Title. */ -}}
+{{- $title := cond .IsHome (site.Params.home_title | default site.Title) (printf "%s · %s" .Title site.Title) -}}
 {{- $description := or .Description .Params.summary site.Params.description -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

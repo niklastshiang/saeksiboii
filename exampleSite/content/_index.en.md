@@ -16,3 +16,6 @@ things I learn along the way.
 
 This is the demo of **säksiboii**, a Hugo theme for a personal site with
 projects and a blog. No JavaScript, no cookies, no tracking.
+
+**Want this for your own site?**
+[Install the theme](https://github.com/niklastshiang/saeksiboii#-install), it is free.
