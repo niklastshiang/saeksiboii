@@ -61,7 +61,11 @@
 
 {{- $css := slice "css/fonts.css" "css/tokens.css" "css/base.css" -}}
 {{- if partial "extra.html" "external_arrow" }}{{ $css = $css | append "css/extras/external-arrow.css" }}{{ end -}}
-{{- $css = $css | append (slice "css/layout.css" "css/components.css" "css/print.css") -}}
+{{- $css = $css | append (slice "css/layout.css" "css/components.css") -}}
+{{- /* The landing parts of a project page: only on a page that has them. */ -}}
+{{- $landing := and .IsPage .Params.landing (eq .Type "projects") -}}
+{{- if $landing }}{{ $css = $css | append "css/landing.css" }}{{ end -}}
+{{- $css = $css | append "css/print.css" -}}
 {{- if partial "extra.html" "print_note" }}{{ $css = $css | append "css/extras/print-note.css" }}{{ end -}}
 {{- /* The site's own CSS comes last, so it can change tokens and rules. The theme has none. */ -}}
 {{- with resources.Get "css/custom.css" }}{{ $css = $css | append "css/custom.css" }}{{ end -}}
@@ -77,7 +81,8 @@
     {{- if $projectColors }}{{ $res = $res | append $projectColors }}{{ end }}
   {{- end }}
 {{- end -}}
-{{- $css = $res | resources.Concat "css/site.css" | minify | fingerprint }}
+{{- /* A page with landing parts has its own stylesheet under its own name: the same name would give it the cached one without them. */ -}}
+{{- $css = $res | resources.Concat (cond $landing "css/site-landing.css" "css/site.css") | minify | fingerprint }}
 <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32">
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">

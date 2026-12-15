@@ -1,4 +1,30 @@
 {{ define "main" }}
+  {{- if .Params.landing }}
+  {{- /* Landing parts (front matter landing:): the hero, the sections and the
+         gallery come first, the Markdown text and the links follow. */}}
+  {{ partial "landing/index.html" . }}
+  {{- $body := strings.TrimSpace .Content }}
+  {{- /* A link with page: false is only for the project's card: the page
+         offers it already in the landing parts. A link with ref: instead of url:
+         points to a page of the site; a missing page stops the build. */}}
+  {{- $links := slice }}
+  {{- range .Params.links | default slice }}{{ if or (not (isset . "page")) .page }}{{ $links = $links | append . }}{{ end }}{{ end }}
+  {{- if or $body $links }}
+  <article class="project project--landing">
+    {{ .Content }}
+
+    {{- with $links }}
+    <nav class="project__links" aria-label="{{ T "links" }}">
+      <ul>
+        {{- range . }}
+        <li><a href="{{ with .ref }}{{ relref $ . }}{{ else }}{{ .url }}{{ end }}">{{ .label }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+    {{- end }}
+  </article>
+  {{- end }}
+  {{- else }}
   <article class="project{{ if .Params.highlight }} project--highlight{{ end }}">
     <header class="project__header">
       {{- with .Params.cover }}{{ with $.Resources.GetMatch . }}
@@ -18,7 +44,7 @@
     <nav class="project__links" aria-label="{{ T "links" }}">
       <ul>
         {{- range . }}
-        <li><a href="{{ .url }}">{{ .label }}</a></li>
+        <li><a href="{{ with .ref }}{{ relref $ . }}{{ else }}{{ .url }}{{ end }}">{{ .label }}</a></li>
         {{- end }}
       </ul>
     </nav>
@@ -26,33 +52,9 @@
 
     {{ .Content }}
 
-    {{- with .Params.gallery }}
-    <section class="project__gallery" aria-labelledby="gallery">
-      <h2 id="gallery">{{ T "screenshots" }}</h2>
-      {{- /* A carousel without script, as on stickler.tshia.ng: the row
-             scrolls sideways and snaps (CSS in components.css). tabindex
-             lets keyboard users focus it and move with the arrow keys. */}}
-      <div class="carousel" tabindex="0" role="region" aria-labelledby="gallery">
-        <ul class="slides">
-        {{- range . }}
-          {{- $img := $.Resources.GetMatch .src }}
-          {{- if not $img }}{{ errorf "%s: gallery image %q not found in the bundle" $.File.Path .src }}{{ end }}
-          {{- $dark := false }}
-          {{- with .dark }}{{ $dark = $.Resources.GetMatch . }}{{ if not $dark }}{{ errorf "%s: gallery image %q not found in the bundle" $.File.Path . }}{{ end }}{{ end }}
-          <li>
-            {{ partial "image.html" (dict "img" $img "dark" $dark "alt" .alt "sizes" "(min-width: 60rem) 43rem, 75vw") }}
-          </li>
-        {{- end }}
-        </ul>
-      </div>
-      {{- /* Credits for what the pictures show (e.g. a song's licence),
-             small under the carousel. Markdown, so links work. */}}
-      {{- with $.Params.credit }}
-      <p class="project__credit">{{ $.RenderString . }}</p>
-      {{- end }}
-    </section>
-    {{- end }}
+    {{- partial "project-gallery.html" . }}
   </article>
+  {{- end }}
 
   {{- $others := where (partial "projects.html" .) "Permalink" "!=" .Permalink }}
   {{- with $others }}
