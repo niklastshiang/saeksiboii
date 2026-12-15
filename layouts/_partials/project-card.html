@@ -1,13 +1,19 @@
 {{- /* One project as a card: the highlighted project in orange
        with "New!", the others dark. A project with a gallery shows its
-       first picture and its cover as a small icon, one without shows its
-       cover large. The title link covers the whole card. */ -}}
+       first picture (or its hero picture, see below) and its cover as a small
+       icon, one without shows its cover large. The title link covers the whole card. */ -}}
 {{- $hl := .Params.highlight -}}
 {{- $shot := false }}{{ $shotDark := false -}}
 {{- with index (.Params.gallery | default slice) 0 }}
   {{- $shot = $.Resources.GetMatch .src }}
   {{- with .dark }}{{ $shotDark = $.Resources.GetMatch . }}{{ end }}
 {{- end -}}
+{{- /* A project with landing parts shows its hero picture on the card (one
+       picture, not phones), so the gallery's first slide need not repeat it. */ -}}
+{{- with .Params.landing }}{{ with .hero }}{{ with .image }}
+  {{- with $.Resources.GetMatch . }}{{ $shot = . }}{{ $shotDark = false }}{{ end }}
+  {{- with $.Params.landing.hero.dark }}{{ $shotDark = $.Resources.GetMatch . }}{{ end }}
+{{- end }}{{ end }}{{ end -}}
 <article class="card{{ if $hl }} card--highlight{{ end }}{{ with partial "project-colors.html" (dict "page" .) }} {{ .class }}{{ end }}">
   {{- if $hl }}
   <p class="badge">{{ T "new_badge" }}</p>

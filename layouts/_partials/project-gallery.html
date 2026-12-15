@@ -1,0 +1,29 @@
+{{- /* The gallery of a project page: a carousel without script, and the credit
+       under it. Input: the project page. Nothing without gallery: in the
+       front matter. */ -}}
+{{- with .Params.gallery }}
+<section class="project__gallery" aria-labelledby="gallery">
+  <h2 id="gallery">{{ T "screenshots" }}</h2>
+  {{- /* A carousel without script, as on stickler.tshia.ng: the row
+         scrolls sideways and snaps (CSS in components.css). tabindex
+         lets keyboard users focus it and move with the arrow keys. */}}
+  <div class="carousel" tabindex="0" role="region" aria-labelledby="gallery">
+    <ul class="slides">
+    {{- range . }}
+      {{- $img := $.Resources.GetMatch .src }}
+      {{- if not $img }}{{ errorf "%s: gallery image %q not found in the bundle" $.File.Path .src }}{{ end }}
+      {{- $dark := false }}
+      {{- with .dark }}{{ $dark = $.Resources.GetMatch . }}{{ if not $dark }}{{ errorf "%s: gallery image %q not found in the bundle" $.File.Path . }}{{ end }}{{ end }}
+      <li>
+        {{ partial "image.html" (dict "img" $img "dark" $dark "alt" .alt "sizes" "(min-width: 60rem) 43rem, 75vw") }}
+      </li>
+    {{- end }}
+    </ul>
+  </div>
+  {{- /* Credits for what the pictures show (e.g. a song's licence),
+         small under the carousel. Markdown, so links work. */}}
+  {{- with $.Params.credit }}
+  <p class="project__credit">{{ $.RenderString . }}</p>
+  {{- end }}
+</section>
+{{- end }}
