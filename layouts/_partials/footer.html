@@ -1,4 +1,8 @@
 <footer class="site-footer">
+  {{- /* about: in the front matter of the start page: a line about you. */}}
+  {{- with site.Home.Params.about }}
+  <p class="site-about">{{ . | $.RenderString }}</p>
+  {{- end }}
   <nav aria-label="{{ T "profiles" }}">
     <ul class="profiles">
       {{- range site.Params.profiles }}

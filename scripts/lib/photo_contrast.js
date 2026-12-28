@@ -13,8 +13,8 @@
 
 const puppeteer = require('/work/node_modules/puppeteer');
 
-const SELECTOR = '.hero__text h1 span, .hero__text a, .is-home .site-header a';
-const HIDE = '.hero__text, .is-home .site-header';
+const SELECTOR = '.hero__text h1 span, .hero__text a, .has-banner .site-header a';
+const HIDE = '.hero__text, .has-banner .site-header';
 const VIEWPORTS = [
   {width: 1440, height: 900},
   {width: 1280, height: 1024},

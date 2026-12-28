@@ -37,9 +37,9 @@
     {{ $u }}{{ .Permalink }}{{ $r }}
 {{- end }}
 {{- end }}
+{{- with partial "section.html" "blog" }}
 
 {{ partial "inline/terminal-rule.txt" (merge $style (dict "title" (T "blog_title"))) }}
-{{- with partial "section.html" "blog" }}
 {{- with first 3 .Pages.ByDate.Reverse }}
 {{- range . }}
 

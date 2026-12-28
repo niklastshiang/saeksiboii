@@ -4,7 +4,7 @@
 
 <p align="center">
   <strong>A loud Hugo theme for a personal site.</strong><br/>
-  <em>A full-bleed photo with your name, your projects as big cards, a small blog. No JavaScript, no cookies, no tracking.</em>
+  <em>Your projects and books as big cards; a full-bleed photo with your name and a small blog if you want them. No JavaScript, no cookies, no tracking.</em>
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <strong>Latest:</strong> <a href="https://github.com/niklastshiang/saeksiboii/releases/tag/v6.0.0">Release 6: Your projects get a shop window</a>
+  <strong>Latest:</strong> <a href="https://github.com/niklastshiang/saeksiboii/releases/tag/v7.0.0">Release 7: Your work first</a>
 </p>
 
 <p align="center"><sub>Badges: <a href="scripts/badges">scripts/badges</a>, rendered with <a href="https://shieldcn.dev">shieldcn</a>.</sub></p>
@@ -41,10 +41,12 @@ anyone can use. It was built there and still runs there; the history before the 
 
 ## `> WHAT IT CAN DO`
 
-### A first screen that is all you
+### A first screen that is all you, if you like
 
+- **It is an option.** `params.banner = false` leaves the photo out, and your projects open the
+  page.
 - **Your photo, edge to edge,** with your name set huge over it, one word per line, and jump
-  links to your projects, your blog and a "Now" page.
+  links to each kind of project, your blog and a "Now" page.
 - **Phones get their own crop.** You pick the middle of the portrait cut-out
   (`hero_focus`), and whether the text sits at the top or the bottom of it.
 - **Text where the photo is dark.** Name and links go right-bottom, right-top or left-bottom.
@@ -54,6 +56,10 @@ anyone can use. It was built there and still runs there; the history before the 
 
 ### Projects that show off
 
+- **Grouped by kind** on the start page: apps, books, whatever you make. The same groups are the
+  navigation.
+- **Books look like books:** a cover on the card, and a page with a sample, readers' voices with
+  stars, and the shops.
 - **Big cards** with a kind (app, book, website, or one you make up), a status (in progress,
   published, discontinued) and a year.
 - **One project in your accent colour,** first in the list, with a "New!" sticker.
@@ -64,6 +70,7 @@ anyone can use. It was built there and still runs there; the history before the 
 
 ### A small blog
 
+- **Hide it and bring it back** with one block in `hugo.toml`. The posts stay in your repository.
 - **Tags, reading time, a teaser** from the start of the text or your own description, and a
   thumbnail if you want one. Every tag has its own page, and `/tags/` lists them all.
 - **RSS, and Atom too** if you like. Opened in a browser, the feeds do not show raw XML:
@@ -179,6 +186,7 @@ enableRobotsTXT = true
   author = "Mister Säksiboii"
   description = "One sentence about you, for search engines and link previews."
   home_title = "Mister Säksiboii: apps and books"  # optional: the start page's title in the tab and in search results
+  # banner = false          # optional: no photo with your name on the start page, see "Banner and blog"
   now = "/now"              # a page linked as "Now" from the start page; leave out for none
 
   # Profiles in the footer and in the JSON-LD (sameAs), in this order.
@@ -202,7 +210,8 @@ differently, give it the type with a cascade, for example for `content/work/`:
     path = "{/work,/work/**}"
 ```
 
-Pages in the menus `main` (header) and `footer` (small links at the bottom) are set in their
+The header shows the kinds of your projects on the start page, then the menu `main`. The projects
+section itself is left out there, its kinds are already in the header. Pages in the menus `main` and `footer` (small links at the bottom) are set in their
 front matter:
 
 ```yaml
@@ -210,6 +219,36 @@ menus:
   main:
     weight: 10
 ```
+
+### Banner and blog
+
+Both are on unless you switch them off, and both come back by undoing it.
+
+**No banner:** the start page opens with your projects. Neither the photo nor the text of
+`content/_index.md` is shown, and the photo is not used for link previews; the first project with
+an `image` takes its place.
+
+```toml
+[params]
+  banner = false
+```
+
+**Hide the blog:** Hugo then builds none of its pages, and the theme drops every link to it. The
+posts stay in `content/blog/`. Delete the block to bring the blog back.
+
+```toml
+[[cascade]]
+  [cascade.build]
+    render = "never"
+    list = "never"
+    publishResources = false
+  [cascade.target]
+    path = "{/blog,/blog/**}"
+```
+
+If a project tells its story in a post, name the post with `story: "/blog/<name>"` in the project's
+front matter instead of linking it in `links:` or in the text. The project page links to the post, and carries its
+text itself while the blog is hidden.
 
 ### Colours
 
@@ -302,6 +341,7 @@ Project kinds are keys `kind_<name>` with `one` and `other`; a new kind needs on
 ```yaml
 ---
 title: "Hello!"
+about: "One line about you, in the footer of every page."  # optional, Markdown allowed
 hero: hero.jpg            # a photo next to this file, landscape, 2400 px wide or more
 hero_alt: "What the photo shows"
 hero_text: right-bottom   # where name and links sit on wide screens: right-bottom, right-top, left-bottom
@@ -311,7 +351,7 @@ build:
   publishResources: false # only the resized photos go to public/
 ---
 
-A few sentences about you, shown below the photo.
+A few sentences about you, shown below the photo (not without the banner).
 ```
 
 ### Projects (`content/projects/<name>/index.md`)
@@ -346,10 +386,40 @@ gallery:                  # a scrolling gallery, no JavaScript
 card_image: banner.png    # optional: the card's picture, shown whole with rounded corners
 card_image_dark: banner-dark.png  # instead of cropped to 10:7; the dark variant is optional
 credit: "Optional line below the gallery, Markdown allowed."
+story: "/blog/how-it-came-about"  # optional: the post about it, see "Banner and blog"
 ---
 ```
 
 Run `hugo new projects/<name>/index.md` to start from the archetype.
+
+#### Books (`kind: book`)
+
+A book's card and page stand on the accent colour with the cover (`cover:`, a portrait picture;
+without one the title is set as a cover). The page shows, in this order: cover, title and buttons;
+the sample; the Markdown text as the blurb; the voices; the shops; the facts. Every key is optional.
+
+```yaml
+book:
+  sample: |                 # Markdown
+    The first page of the book.
+  voices:                   # what readers say
+    - text: "It stops exactly where it gets interesting."
+      stars: 1              # optional, 1 to 5
+      name: "K."            # optional
+      source: "Where it was said"   # optional
+      url: "https://..."    # optional, links the source
+  voices_note: "How you pick the voices and whether you check them."
+  shops:                    # the first is the big button, the others are links
+    - {name: "Example Books", url: "https://..."}
+  price: "Paperback, 12 €"
+  isbn: "978-..."
+  facts:
+    - {label: "Pages", value: "160"}
+```
+
+Only quote real readers. In the EU, a shop or an author who shows reviews has to say whether and how
+they are checked: that is what `voices_note` is for. An unknown key, an entry without its
+required keys, or a number of stars other than 1 to 5 stops the build.
 
 #### Landing parts (`landing:`)
 
@@ -475,7 +545,7 @@ scripts/check                              # everything below, from scratch
 |---|---|
 | 1 | The demo builds with Hugo 0.165.0 and with the pinned version, without warnings |
 | 2 | No JavaScript, no external resources, nothing inline |
-| 3 | Two variants: one language; every extra off, with own colours |
+| 3 | Two variants: one language; every extra, the banner and the blog off, with own colours |
 | 4 | Links, below the subpath `/saeksiboii/` (htmltest) |
 | 5 | Valid HTML and CSS (Nu Html Checker) |
 | 6 | Accessibility in light and dark (pa11y with axe) |

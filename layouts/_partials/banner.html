@@ -1,0 +1,3 @@
+{{- /* Whether the start page opens with the banner: the photo with the name
+       on it. On unless the site sets params.banner = false. */ -}}
+{{- return ne site.Params.banner false -}}

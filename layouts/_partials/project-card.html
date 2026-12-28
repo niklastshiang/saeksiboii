@@ -1,8 +1,10 @@
 {{- /* One project as a card: the highlighted project in orange
        with "New!", the others dark. A project with a gallery shows its
        first picture (or its hero picture, see below) and its cover as a small
-       icon, one without shows its cover large. The title link covers the whole card. */ -}}
+       icon, one without shows its cover large, a book its cover as a book. The title link covers the whole card. */ -}}
 {{- $hl := .Params.highlight -}}
+{{- /* A book shows its cover and stands on the accent colour. */ -}}
+{{- $book := eq .Params.kind "book" -}}
 {{- $shot := false }}{{ $shotDark := false -}}
 {{- with index (.Params.gallery | default slice) 0 }}
   {{- $shot = $.Resources.GetMatch .src }}
@@ -30,19 +32,13 @@
     {{- with $shotDark }}{{ $shotDark = .Crop (printf "%dx%d center" .Width (int (math.Round (mul .Height 0.62)))) }}{{ end }}
   {{- end }}
 {{- end }}{{ end }}{{ end }}{{ end -}}
-<article class="card{{ if $hl }} card--highlight{{ end }}{{ with partial "project-colors.html" (dict "page" .) }} {{ .class }}{{ end }}">
+<article class="card{{ if or $hl $book }} card--highlight{{ end }}{{ if $book }} card--book{{ end }}{{ with partial "project-colors.html" (dict "page" .) }} {{ .class }}{{ end }}">
   {{- if $hl }}
   <p class="badge">{{ T "new_badge" }}</p>
   {{- end }}
-  {{- if $shot }}
-  {{ partial "image.html" (dict "img" $shot "dark" $shotDark "alt" "" "class" (cond $whole "card__shot card__shot--whole" (cond $trimmed "card__shot card__shot--free" "card__shot")) "sizes" "(min-width: 1100px) 480px, (min-width: 870px) calc((90vw - 132px) / 2), calc(90vw - 56px)") }}
-  {{- else }}
-  {{- with .Params.cover }}{{ with $.Resources.GetMatch . }}
-  {{ partial "image.html" (dict "img" . "alt" "" "width" 200 "class" "card__cover" "sizes" "220px") }}
-  {{- end }}{{ end }}
-  {{- end }}
+  <div class="card__body">
   <div class="card__meta">
-    {{- if $shot }}{{ with .Params.cover }}{{ with $.Resources.GetMatch . }}
+    {{- if and $shot (not $book) }}{{ with .Params.cover }}{{ with $.Resources.GetMatch . }}
     {{ partial "image.html" (dict "img" . "alt" "" "width" 44 "class" "card__icon") }}
     {{- end }}{{ end }}{{ end }}
     {{ partial "project-meta.html" . }}
@@ -62,5 +58,15 @@
     <li><a class="button{{ if eq $i 0 }} button--primary{{ end }}" href="{{ with $l.ref }}{{ relref $ . }}{{ else }}{{ $l.url }}{{ end }}">{{ $l.label }}</a></li>
     {{- end }}
   </ul>
+  {{- end }}
+  </div>
+  {{- if $book }}
+  {{ partial "book-cover.html" . }}
+  {{- else if $shot }}
+  {{ partial "image.html" (dict "img" $shot "dark" $shotDark "alt" "" "class" (cond $whole "card__shot card__shot--whole" (cond $trimmed "card__shot card__shot--free" "card__shot")) "widths" (slice 320 640 1080 1600) "sizes" "(min-width: 1155px) 524px, (min-width: 845px) 46vw, calc(90vw - 48px)") }}
+  {{- else }}
+  {{- with .Params.cover }}{{ with $.Resources.GetMatch . }}
+  {{ partial "image.html" (dict "img" . "alt" "" "width" 200 "class" "card__cover" "sizes" "220px") }}
+  {{- end }}{{ end }}
   {{- end }}
 </article>

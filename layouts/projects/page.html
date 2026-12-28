@@ -1,4 +1,5 @@
 {{ define "main" }}
+  {{- $story := partial "story.html" . }}
   {{- if .Params.landing }}
   {{- /* Landing parts (front matter landing:): the hero, the sections and the
          gallery come first, the Markdown text and the links follow. */}}
@@ -9,9 +10,14 @@
          points to a page of the site; a missing page stops the build. */}}
   {{- $links := slice }}
   {{- range .Params.links | default slice }}{{ if or (not (isset . "page")) .page }}{{ $links = $links | append . }}{{ end }}{{ end }}
-  {{- if or $body $links }}
+  {{- /* story: a post the page links to, or whose text it carries (partials/story.html). */}}
+  {{- with $story }}{{ if not .hidden }}{{ $links = slice (dict "label" .page.Title "url" .page.RelPermalink) | append $links }}{{ end }}{{ end }}
+  {{- $text := and $story $story.hidden }}
+  {{- if or $body $links $text }}
   <article class="project project--landing">
     {{ .Content }}
+
+    {{- if $text }}{{ partial "story-text.html" $story.page }}{{ end }}
 
     {{- with $links }}
     <nav class="project__links" aria-label="{{ T "links" }}">
@@ -24,6 +30,8 @@
     {{- end }}
   </article>
   {{- end }}
+  {{- else if eq .Params.kind "book" }}
+  {{ partial "book.html" . }}
   {{- else }}
   <article class="project{{ if .Params.highlight }} project--highlight{{ end }}">
     <header class="project__header">
@@ -52,6 +60,12 @@
 
     {{ .Content }}
 
+    {{- with $story }}
+    {{- if .hidden }}{{ partial "story-text.html" .page }}{{ else }}
+    <p><a href="{{ .page.RelPermalink }}">{{ .page.Title }}</a></p>
+    {{- end }}
+    {{- end }}
+
     {{- partial "project-gallery.html" . }}
   </article>
   {{- end }}
@@ -60,7 +74,7 @@
   {{- with $others }}
   <section class="more-projects{{ if partial "project-colors.html" (dict "page" $) }} pc-site{{ end }}" aria-labelledby="more-projects">
     <h2 id="more-projects">{{ T "more_projects" }}</h2>
-    <div class="project-grid">
+    <div class="project-list">
       {{- range . }}
       {{ partial "project-card.html" . }}
       {{- end }}

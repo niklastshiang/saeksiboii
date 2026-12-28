@@ -23,6 +23,29 @@ would need a new path here, in every site and in the list of themes.gohugo.io.
 Without one, `github.com/niklastshiang/saeksiboii` works for every release
 (tried on 2026-12-15 with Hugo 0.170.1 and Go 1.27.5).
 
+## Release 7 (v7.0.0, 2026-12-28)
+
+Your work first. The start page leads with your projects and books, and you
+can step back: the photo and the blog are now optional.
+
+- The start page groups the featured projects by kind (Apps, Books, ...), one
+  wide card each. The kinds are also the navigation, before the menu `main`.
+  The project list and "More projects" use the same wide cards.
+- `params.banner = false` leaves out the photo with your name. Default: on.
+- The blog can be hidden with one block in the site's `hugo.toml` (README,
+  "Banner and blog"); nothing links to it then. Default: on.
+- Books: a cover on the card and a page of their own with a sample, readers'
+  voices, shops and facts (`book:`).
+- `story:` ties a project to the post about it: a link while the blog is on,
+  the text itself while it is hidden.
+- `about:` in the front matter of the start page: a line in the footer.
+- Site colours with a light `on_accent` no longer make the "New!" badge and
+  the button of the highlighted card light on light.
+- **When you update:** the anchors on the start page are now the kinds (`#app`)
+  instead of `#projects`; the text key `hero_projects` is gone; your name in the header
+  is smaller and muted. Move a link to a project's post from `links:` to
+  `story:` if you want to hide the blog.
+
 ## Release 6 (v6.0.0, 2026-12-15)
 
 Your projects get a shop window. Give a project a `landing:` block, and its

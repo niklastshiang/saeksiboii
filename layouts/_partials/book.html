@@ -1,0 +1,104 @@
+{{- /* The page of a book (kind: book): cover, title and buttons, a sample,
+       the blurb (the Markdown text), readers' voices, the shops and the facts.
+       Every part but the head is optional (book: in the front matter, README
+       "Books"). A key the theme does not know stops the build. */ -}}
+{{- $file := .File.Path -}}
+{{- $b := .Params.book | default dict -}}
+{{- range $key, $_ := $b }}
+  {{- if not (in (slice "sample" "voices" "voices_note" "shops" "price" "isbn" "facts") $key) }}{{ errorf "%s: book.%s is not a key the theme knows" $file $key }}{{ end }}
+{{- end -}}
+<article class="book">
+  <header class="book__head">
+    {{ partial "book-cover.html" . }}
+    <div class="book__intro">
+      {{ partial "project-meta.html" . }}
+      <h1>{{ .Title }}</h1>
+      {{- with .Params.summary }}
+      <p>{{ . }}</p>
+      {{- end }}
+      {{- if or $b.shops $b.sample .Params.links }}
+      <ul class="buttons">
+        {{- with $b.shops }}
+        <li><a class="button button--primary" href="#shops">{{ T "book_buy" }}</a></li>
+        {{- end }}
+        {{- with $b.sample }}
+        <li><a class="button" href="#sample">{{ T "book_sample" }}</a></li>
+        {{- end }}
+        {{- range .Params.links }}
+        <li><a class="button" href="{{ with .ref }}{{ relref $ . }}{{ else }}{{ .url }}{{ end }}">{{ .label }}</a></li>
+        {{- end }}
+      </ul>
+      {{- end }}
+    </div>
+  </header>
+  {{- with $b.sample }}
+  <section class="book__sample" aria-labelledby="sample">
+    <h2 id="sample">{{ T "book_sample" }}</h2>
+    <div class="prose">{{ . | $.RenderString (dict "display" "block") }}</div>
+  </section>
+  {{- end }}
+  {{- with .Content }}
+  <section class="book__part" aria-labelledby="blurb">
+    <h2 id="blurb">{{ T "book_blurb" }}</h2>
+    <div class="prose">{{ . }}</div>
+  </section>
+  {{- end }}
+  {{- with $b.voices }}
+  <section class="book__voices" aria-labelledby="voices">
+    <h2 id="voices">{{ T "book_voices" }}</h2>
+    <ul class="voices">
+      {{- range . }}
+      {{- if not .text }}{{ errorf "%s: a book.voices entry has no text" $file }}{{ end }}
+      <li class="voice">
+        {{- with .stars }}
+        {{- $n := int . }}
+        {{- if or (lt $n 1) (gt $n 5) }}{{ errorf "%s: book.voices: stars must be 1 to 5" $file }}{{ else }}
+        <p class="voice__stars" role="img" aria-label="{{ T "book_stars" (dict "n" $n) }}">
+          {{- range seq 5 }}<svg{{ if gt . $n }} class="off"{{ end }} viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 1.8l3.1 6.9 7.5.8-5.6 5 1.6 7.4L12 18.1l-6.6 3.8L7 14.5l-5.6-5 7.5-.8z"/></svg>{{ end -}}
+        </p>
+        {{- end }}
+        {{- end }}
+        <blockquote>{{ .text }}</blockquote>
+        {{- if or .name .source }}
+        <p class="voice__by">{{ .name }}{{ if and .name .source }} · {{ end }}{{ with .url }}<a href="{{ . }}">{{ end }}{{ .source }}{{ with .url }}</a>{{ end }}</p>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ul>
+    {{- with $b.voices_note }}
+    <p class="voices__note">{{ . | $.RenderString }}</p>
+    {{- end }}
+  </section>
+  {{- end }}
+  {{- with $b.shops }}
+  {{- range . }}{{ if not (and .name .url) }}{{ errorf "%s: a book.shops entry needs name and url" $file }}{{ end }}{{ end }}
+  {{- $main := index . 0 }}
+  <section class="book__shops" aria-labelledby="shops">
+    <div>
+      <h2 id="shops">{{ T "book_buy" }}</h2>
+      {{- with $b.price }}
+      <p>{{ . }}</p>
+      {{- end }}
+    </div>
+    <div>
+      <p><a class="button button--primary" href="{{ $main.url }}">{{ T "book_buy_at" $main }}</a></p>
+      {{- with after 1 . }}
+      <p>{{ T "book_also_at" }} {{ range $i, $s := . }}{{ if $i }}, {{ end }}<a href="{{ $s.url }}">{{ $s.name }}</a>{{ end }}</p>
+      {{- end }}
+      {{- with $b.isbn }}
+      <p>{{ T "book_isbn" }} <span class="nowrap">ISBN {{ . }}</span></p>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+  {{- with $b.facts }}
+  <section class="book__part" aria-labelledby="facts">
+    <h2 id="facts">{{ T "book_facts" }}</h2>
+    <dl class="book__facts">
+      {{- range . }}
+      <div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>
+      {{- end }}
+    </dl>
+  </section>
+  {{- end }}
+</article>

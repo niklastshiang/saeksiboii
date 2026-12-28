@@ -8,6 +8,7 @@ weight: 50
 featured: false      # on the start page
 highlight: false     # the one orange card, at most one project
 # cover: icon.svg
+# story: "/blog/how-it-came-about"
 # links:
 #   - label: "Website"
 #     url: "https://example.org/"

@@ -1,5 +1,10 @@
 {{ define "main" }}
-  {{- /* First screen: full-bleed photo with the name and jump links. The text position comes from hero_text. */}}
+  {{- $kinds := partial "kinds.html" . }}
+  {{- $blog := partial "section.html" "blog" }}
+  {{- $projects := partial "projects.html" . }}
+  {{- $featured := where $projects "Params.featured" true }}
+  {{- if partial "banner.html" . }}
+  {{- /* The banner (params.banner, on by default): a full-bleed photo with the name and jump links. The text position comes from hero_text. */}}
   {{- $photo := false }}{{ with .Params.hero }}{{ $photo = $.Resources.GetMatch . }}{{ end }}
   {{- /* Without a photo the name stands on the accent colour. */}}
   {{- /* hero_text places the text on wide screens; hero_text_phone: top
@@ -31,11 +36,13 @@
       <h1 class="hero__name">
         {{- range $i, $word := split site.Title " " }}{{ if $i }} {{ end }}<span>{{ $word }}</span>{{ end -}}
       </h1>
-      {{- $projects := partial "section.html" "projects" }}
-      {{- $blog := partial "section.html" "blog" }}
       <ul class="hero__links jump">
-        <li><a href="#{{ with $projects }}{{ .Section }}{{ else }}projects{{ end }}">{{ T "hero_projects" }}</a></li>
-        <li><a href="#{{ with $blog }}{{ .Section }}{{ else }}blog{{ end }}">{{ T "hero_blog" }}</a></li>
+        {{- range $kinds }}
+        <li><a href="#{{ .id }}">{{ .title }} ↓</a></li>
+        {{- end }}
+        {{- with $blog }}
+        <li><a href="#{{ .Section }}">{{ T "hero_blog" }}</a></li>
+        {{- end }}
         {{- with site.Params.now }}{{ with site.GetPage . }}
         <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
         {{- end }}{{ end }}
@@ -44,26 +51,32 @@
   </section>
 
   <div class="container">
+  {{- with .Content }}
   <div class="intro prose">
-    {{ .Content }}
+    {{ . }}
   </div>
+  {{- end }}
+  {{- else }}
+  <div class="container">
+  {{- end }}
 
-  {{- $featured := where (partial "projects.html" .) "Params.featured" true }}
-  {{- $projects := partial "section.html" "projects" }}
-  {{- $id := "projects" }}{{ with $projects }}{{ $id = .Section }}{{ end }}
-  <section id="{{ $id }}" class="home-section" aria-labelledby="{{ $id }}-title">
-    <h2 id="{{ $id }}-title">{{ T "projects_title" }}</h2>
-    <div class="project-grid">
-      {{- range $featured }}
+  {{- /* The projects, one group per kind, one wide card each. */}}
+  {{- range $kinds }}
+  {{- $kind := .kind }}
+  <section id="{{ .id }}" class="home-section" aria-labelledby="{{ .id }}-title">
+    <h2 id="{{ .id }}-title">{{ .title }}</h2>
+    <div class="project-list">
+      {{- range $featured }}{{ if eq (.Params.kind | default "") $kind }}
       {{ partial "project-card.html" . }}
-      {{- end }}
+      {{- end }}{{ end }}
     </div>
-    {{- with $projects }}
-    <p class="more"><a href="{{ .RelPermalink }}">{{ T "all_projects" }}</a></p>
-    {{- end }}
   </section>
+  {{- end }}
+  {{- if lt (len $featured) (len $projects) }}{{ with partial "section.html" "projects" }}
+  <p class="more"><a href="{{ .RelPermalink }}">{{ T "all_projects" }}</a></p>
+  {{- end }}{{ end }}
 
-  {{- with partial "section.html" "blog" }}
+  {{- with $blog }}
   <section id="{{ .Section }}" class="home-section" aria-labelledby="{{ .Section }}-title">
     <h2 id="{{ .Section }}-title">{{ T "blog_title" }}</h2>
     {{ partial "post-list.html" (dict "pages" (first 3 .Pages.ByDate.Reverse) "page" .) }}

@@ -1,0 +1,4 @@
+{{- /* The text of a post inside a project page: its title becomes an h2 and
+       its own headings move down one level. Context: the post. */ -}}
+<h2 id="story">{{ .Title }}</h2>
+{{ .Content | replaceRE "<(/?)h3" "<${1}h4" | replaceRE "<(/?)h2" "<${1}h3" | safeHTML }}

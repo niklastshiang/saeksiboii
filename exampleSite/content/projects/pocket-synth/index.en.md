@@ -19,6 +19,7 @@ links:
     card: true
   - label: "Source code"
     url: "https://github.example/saeksiboii/pocket-synth"
+story: "/blog/small-apps"  # links to the post, or carries its text when the blog is hidden
 landing:
   badge: "Free · Android and iOS"
   headline: "Four knobs, two octaves, no network."
