@@ -23,9 +23,10 @@ would need a new path here, in every site and in the list of themes.gohugo.io.
 Without one, `github.com/niklastshiang/saeksiboii` works for every release
 (tried on 2026-12-15 with Hugo 0.170.1 and Go 1.27.5).
 
-## Unreleased
+## Release 7 (v7.0.0, 2026-12-28)
 
-Your work first: the start page shows projects and books, and you can step back.
+Your work first. The start page leads with your projects and books, and you
+can step back: the photo and the blog are now optional.
 
 - The start page groups the featured projects by kind (Apps, Books, ...), one
   wide card each. The kinds are also the navigation, before the menu `main`.
