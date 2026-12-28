@@ -1,0 +1,9 @@
+{{- /* The cover of a book: the picture named by cover, or the title set in type. */ -}}
+{{- $img := false }}{{ with .Params.cover }}{{ $img = $.Resources.GetMatch . }}{{ end -}}
+<div class="book-cover" {{- if not $img }} aria-hidden="true"{{ end }}>
+  {{- if $img }}
+  {{ partial "image.html" (dict "img" $img "alt" "" "sizes" "320px") }}
+  {{- else }}
+  <span class="book-cover__title">{{ .Title }}</span><span class="book-cover__author">{{ site.Params.author }}</span>
+  {{- end }}
+</div>

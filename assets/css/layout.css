@@ -21,8 +21,10 @@ main,
 
 .site-title {
   margin-right: auto;
-  font-weight: 800;
-  font-size: 1.05rem;
+  margin-block: 0;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 1rem;
   letter-spacing: -0.04em;
   text-decoration: none;
 }
@@ -40,7 +42,7 @@ main,
   text-decoration: none;
 }
 
-.site-header a[aria-current="page"] {
+.site-header a[aria-current] {
   text-decoration: underline 3px var(--accent);
   text-underline-offset: 0.35em;
 }
@@ -168,14 +170,14 @@ main > article pre,
   fill: currentColor;
 }
 
-/* Home page: the hero is full-bleed, so main has no frame of its own. */
+/* Home page with the banner: it is full-bleed, so main has no frame of its own. */
 
-.is-home main {
+.has-banner main {
   max-width: none;
   padding: 0;
 }
 
-.is-home .site-header {
+.has-banner .site-header {
   position: absolute;
   top: 0;
   right: 0;
@@ -183,6 +185,11 @@ main > article pre,
   width: auto;
   max-width: none;
   color: var(--on-photo);
+}
+
+/* Without it, main frames the page already. */
+.is-home:not(.has-banner) .container {
+  padding-inline: 0;
 }
 
 .hero {
@@ -377,6 +384,14 @@ main > article pre,
   text-decoration: underline;
 }
 
-.is-home:has(.hero--plain) .site-header {
+.has-banner:has(.hero--plain) .site-header {
   color: var(--on-orange);
+}
+
+.is-home:not(.has-banner) .home-section:first-child {
+  margin-top: 0;
+}
+
+.site-about {
+  color: var(--fg);
 }

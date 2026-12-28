@@ -14,7 +14,12 @@
   {{- with or .accent_light (cond (isset . "accent") (printf "color-mix(in oklab, %s 62%%, black)" .accent) "") }}
     {{- $rules = $rules | append (printf "--accent-light: %s;" .) }}
   {{- end -}}
-  {{- with .on_accent }}{{ $rules = $rules | append (printf "--on-orange: %s;" .) }}{{ end -}}
+  {{- with .on_accent }}
+    {{- $rules = $rules | append (printf "--on-orange: %s;" .) }}
+    {{- /* The dark badge and button on the accent surface: a deep shade of it,
+           because the text colour may be light (as in project-colors.html). */}}
+    {{- $rules = $rules | append "--accent-ink: color-mix(in srgb, var(--orange) 35%, #000);" }}
+  {{- end -}}
   {{- /* Accent text on dark needs --accent set here, which would hide the
          light scheme's rule from tokens.css; so that rule comes again. */ -}}
   {{- $light := "" -}}

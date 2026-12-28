@@ -99,6 +99,10 @@
 .%[1]s.card--highlight .button--primary:hover {
   background: var(--accent-ink);
 }
+.%[1]s .book__head,
+.%[1]s .book__shops {
+  --accent-ink: color-mix(in srgb, var(--orange) 35%%, #000);
+}
 ` $class $css -}}
   {{- end -}}
   {{- $ret = dict "class" $class "css" $css -}}

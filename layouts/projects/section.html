@@ -11,7 +11,7 @@
     {{- $kind := . }}
     <section class="project-group" aria-labelledby="kind-{{ $kind }}">
       <h2 id="kind-{{ $kind }}">{{ T (printf "kind_%s" $kind) 2 }}</h2>
-      <div class="project-grid">
+      <div class="project-list">
         {{- range where (partial "projects.html" $) "Params.kind" $kind }}
         {{ partial "project-card.html" . }}
         {{- end }}

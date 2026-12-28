@@ -1,0 +1,11 @@
+{{- /* The blog post named by story: in a project's front matter. While the
+       blog is on, the project page links to the post; while it is hidden
+       (README, "Banner and blog"), the page carries the text itself. Returns a
+       dict with page and hidden, or false. A missing post stops the build. */ -}}
+{{- $story := false -}}
+{{- with .Params.story -}}
+  {{- with site.GetPage . -}}
+    {{- $story = dict "page" . "hidden" (not .RelPermalink) -}}
+  {{- else }}{{ errorf "%s: story %q not found" $.File.Path . }}{{ end -}}
+{{- end -}}
+{{- return $story -}}

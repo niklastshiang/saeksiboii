@@ -1,5 +1,6 @@
 ---
 title: "Hallo!"
+about: "Ich baue kleine Apps und schreibe Bücher."
 hero: hero.jpg
 hero_alt: "Ein Mann in dunklem Anzug und mit Sonnenbrille schaut zur Seite, vor einer dunkelroten Wand"
 hero_text: right-bottom

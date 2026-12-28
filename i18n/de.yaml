@@ -31,7 +31,6 @@ reading_time:
 tags: Tags
 all_tags: Alle Tags
 no_posts: Nüt g'funden.
-hero_projects: Projekte ↓
 hero_blog: Blog ↓
 all_projects: Alle Projekte
 blog_title: Blog
@@ -50,3 +49,13 @@ feed_what: "Das ist ein Feed. Was ist RSS?"
 feed_explain: "Ein Abo ohne Konto: Kopiere die Adresse dieser Seite in einen Feedreader, etwa NetNewsWire, Feedly oder Thunderbird. Neue Beiträge kommen dann von allein zu dir. Kein Algorithmus, keine Werbung, kein Newsletter."
 feed_site: "Zur Website: "
 feed_empty: "Noch keine Beiträge. Abonnieren lohnt sich trotzdem: Der erste kommt von allein."
+# The page of a book.
+book_blurb: Worum es geht
+book_sample: Leseprobe
+book_facts: Buchdaten
+book_buy: Buch kaufen
+book_buy_at: "Bei {{ .name }} kaufen"
+book_also_at: "Auch bei"
+book_isbn: "In jeder Buchhandlung bestellbar:"
+book_voices: Leserstimmen
+book_stars: "{{ .n }} von 5 Sternen"

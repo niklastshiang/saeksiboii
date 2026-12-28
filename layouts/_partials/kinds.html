@@ -1,0 +1,14 @@
+{{- /* The kinds of the projects on the start page (featured: true), in
+       display order: the highlighted project's kind first. Each as a dict with
+       kind, id (the #anchor on the start page) and title. Projects without a
+       kind share one group, "Projects". */ -}}
+{{- $seen := slice }}{{ $kinds := slice -}}
+{{- range where (partial "projects.html" .) "Params.featured" true -}}
+  {{- $kind := .Params.kind | default "" -}}
+  {{- if not (in $seen $kind) -}}
+    {{- $seen = $seen | append $kind -}}
+    {{- $title := T "projects_title" }}{{ with $kind }}{{ $title = T (printf "kind_%s" .) 2 }}{{ end -}}
+    {{- $kinds = $kinds | append (dict "kind" $kind "id" ($kind | default "projects") "title" $title) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $kinds -}}

@@ -1,12 +1,28 @@
 <header class="site-header">
-  {{- /* On the home page the photo carries the name and jump links, so the
-         header only keeps the language switch. */}}
-  {{- if not .IsHome }}
+  {{- /* With the banner, the photo on the start page carries the name and the
+         jump links, so the header there only keeps the language switch. */}}
+  {{- if not (and .IsHome (partial "banner.html" .)) }}
+  {{- if .IsHome }}
+  <h1 class="site-title">{{ site.Title }}</h1>
+  {{- else }}
   <a class="site-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
-  {{- with site.Menus.main }}
+  {{- end }}
+  {{- /* First the kinds of projects, then the menu main. A page of the menu
+         that is not built (a hidden blog) has no address and is left out, and
+         so is the projects section: its kinds are there already. */}}
+  {{- $kinds := partial "kinds.html" . }}
+  {{- $menu := slice }}
+  {{- range site.Menus.main }}{{ if .URL }}
+    {{- $isProjects := false }}{{ with .Page }}{{ $isProjects = and .IsSection (eq .Type "projects") }}{{ end }}
+    {{- if not (and $kinds $isProjects) }}{{ $menu = $menu | append . }}{{ end }}
+  {{- end }}{{ end }}
+  {{- if or $kinds $menu }}
   <nav class="main-nav" aria-label="{{ T "main_nav" }}">
     <ul>
-      {{- range . }}
+      {{- range $kinds }}
+      <li><a href="{{ site.Home.RelPermalink }}#{{ .id }}"{{ if and $.IsPage (eq $.Type "projects") (eq ($.Params.kind | default "") .kind) }} aria-current="true"{{ end }}>{{ .title }}</a></li>
+      {{- end }}
+      {{- range $menu }}
       <li><a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
       {{- end }}
     </ul>
