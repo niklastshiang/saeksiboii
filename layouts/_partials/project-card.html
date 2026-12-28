@@ -63,7 +63,7 @@
   {{- if $book }}
   {{ partial "book-cover.html" . }}
   {{- else if $shot }}
-  {{ partial "image.html" (dict "img" $shot "dark" $shotDark "alt" "" "class" (cond $whole "card__shot card__shot--whole" (cond $trimmed "card__shot card__shot--free" "card__shot")) "sizes" "(min-width: 870px) 540px, calc(90vw - 56px)") }}
+  {{ partial "image.html" (dict "img" $shot "dark" $shotDark "alt" "" "class" (cond $whole "card__shot card__shot--whole" (cond $trimmed "card__shot card__shot--free" "card__shot")) "widths" (slice 320 640 1080 1600) "sizes" "(min-width: 1155px) 524px, (min-width: 845px) 46vw, calc(90vw - 48px)") }}
   {{- else }}
   {{- with .Params.cover }}{{ with $.Resources.GetMatch . }}
   {{ partial "image.html" (dict "img" . "alt" "" "width" 200 "class" "card__cover" "sizes" "220px") }}

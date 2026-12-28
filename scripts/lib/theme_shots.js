@@ -9,7 +9,7 @@ const puppeteer = require('/work/node_modules/puppeteer');
 
 const SHOTS = [
   {name: 'home-dark', path: '/saeksiboii/', width: 1400, height: 1000, scheme: 'dark'},
-  {name: 'projects-phone', path: '/saeksiboii/', width: 500, height: 1000, scheme: 'dark', anchor: '#projects'},
+  {name: 'projects-phone', path: '/saeksiboii/', width: 500, height: 1000, scheme: 'dark', anchor: '#app'},
 ];
 
 (async () => {
