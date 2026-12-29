@@ -1,17 +1,19 @@
 # Changelog
 
-Every release counts one up: v1.0.0, v2.0.0, v3.0.0 and so on, named
-"Release 1", "Release 2", … The tags keep the form vX.0.0 because Hugo
-modules only accept versions with three numbers. Read the notes of a
-release before you update: they say when a site has to change its
-configuration or content.
+Releases are numbered <major>.<minor>: a major release is one with a catcher
+worth announcing, a minor one is everything between two of them, and the count
+goes on from Release 6. The number promises nothing about compatibility (not
+SemVer). The tag is v<major>.<minor>.0 and the name "Release <major>.<minor>";
+the third number is there because Hugo modules only accept versions with three
+numbers. Read the notes of a release before you update: they say when a site
+has to change its configuration or content.
 
 Release notes (owner, 2026-12-10): each release has a catcher, the one thing
 it is about, said so that it tells and, where it fits, amuses. Its title on
-GitHub is `Release <n>: <catcher>` (for example "Release 4: project
-colours"), the first paragraph of its notes says the catcher in one or two
-sentences, and the README shows the latest release's catcher near its top,
-linked to the release. Before a release, Claude proposes the catcher and the
+GitHub is `Release <major>.<minor>: <catcher>` (for example, before
+minor releases, "Release 4: project colours"), the first paragraph of its
+notes says the catcher in one or two sentences, and the README shows the latest
+release's catcher near its top, linked to the release. Before a release, Claude proposes the catcher and the
 first paragraph to the owner and settles both with him; the rest of the notes
 Claude writes on its own. Taaada announces only the title and the first
 paragraph in the owner's Telegram channel, and only for tags beginning with
