@@ -2,7 +2,7 @@
 
 Releases are numbered <major>.<minor>: a major release is one with a catcher
 worth announcing, a minor one is everything between two of them, and the count
-goes on from Release 6. The number promises nothing about compatibility (not
+goes on and never starts again. The number promises nothing about compatibility (not
 SemVer). The tag is v<major>.<minor>.0 and the name "Release <major>.<minor>";
 the third number is there because Hugo modules only accept versions with three
 numbers. Read the notes of a release before you update: they say when a site
